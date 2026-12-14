@@ -16,3 +16,13 @@ O portfólio busca valorizar o protagonismo estudantil, registrar as aprendizage
 Este espaço destina-se à divulgação de projetos, atividades práticas, ações interdisciplinares e experiências educacionais que aproximam os conhecimentos adquiridos em sala de aula das demandas do mundo do trabalho.
 
 A iniciativa também busca reconhecer o empenho dos estudantes e professores, fortalecer a visibilidade da educação profissional e compartilhar com a comunidade escolar os resultados do trabalho desenvolvido ao longo de 2026.
+
+### Estrutura e execução
+
+O portfólio é um site estático desenvolvido em HTML, CSS e JavaScript, com fotografias armazenadas em `img/` e identidade visual documentada em `docs/IDENTIDADE_VISUAL.md`.
+
+- Publicação pelo GitHub Pages, sem serviços externos de persistência.
+- Galerias, navegação por fotografias e alternância de tema executadas diretamente no navegador.
+- A preferência de tema é armazenada somente no navegador.
+- Para executar localmente, use `npm run dev` e abra o endereço informado pelo servidor local, ou utilize uma extensão de servidor estático no VS Code.
+- Para atualizar conteúdo ou fotografias, edite os arquivos do repositório e publique as alterações no GitHub.

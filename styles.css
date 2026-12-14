@@ -1351,7 +1351,6 @@ body,
 .course-card,
 .portfolio-card,
 .portfolio-class-card,
-.admin-card,
 .room-card,
 .turma,
 .class-panel,
@@ -1391,8 +1390,6 @@ b,
 .course-tools strong,
 .slide-placeholder strong,
 .flashcard-label,
-.admin-login > div > span,
-.admin-card > span,
 .portfolio-class-card > span {
   color: #facc15;
 }
@@ -1401,8 +1398,7 @@ b,
 .course-card:hover,
 .portfolio-card:hover,
 .turma:hover,
-.portfolio-class-card:hover,
-.admin-card:hover {
+.portfolio-class-card:hover{
   border-color: rgba(125, 211, 252, 0.34);
   transform: none;
 }
@@ -1478,8 +1474,7 @@ b,
   background: linear-gradient(135deg, #facc15, #38bdf8);
 }
 
-.portfolio-page-section,
-.admin-section {
+.portfolio-page-section{
   padding: 5rem 0;
   background:
     linear-gradient(180deg, rgba(15, 31, 53, 0.98), rgba(7, 17, 32, 0.98));
@@ -1490,21 +1485,14 @@ b,
     linear-gradient(180deg, rgba(7, 17, 32, 0.98), rgba(15, 31, 53, 0.98));
 }
 
-.portfolio-class-grid,
-.admin-grid {
+.portfolio-class-grid{
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
-.admin-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
 
-.portfolio-class-card,
-.admin-card,
-.admin-login,
-.admin-panel {
+.portfolio-class-card{
   position: relative;
   overflow: hidden;
   border: 1px solid rgba(125, 211, 252, 0.24);
@@ -1515,8 +1503,7 @@ b,
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
 }
 
-.portfolio-class-card,
-.admin-card {
+.portfolio-class-card{
   min-height: 260px;
   display: flex;
   flex-direction: column;
@@ -1524,10 +1511,7 @@ b,
   padding: 1.55rem;
 }
 
-.portfolio-class-card::before,
-.admin-card::before,
-.admin-login::before,
-.admin-panel::before {
+.portfolio-class-card::before{
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -1535,8 +1519,7 @@ b,
   background: linear-gradient(90deg, var(--blue), #facc15);
 }
 
-.portfolio-class-card span,
-.admin-card span {
+.portfolio-class-card span{
   margin-bottom: 0.85rem;
   font-size: 0.82rem;
   font-weight: 900;
@@ -1544,73 +1527,27 @@ b,
   text-transform: uppercase;
 }
 
-.portfolio-class-card h3,
-.admin-card h3 {
+.portfolio-class-card h3{
   margin-bottom: 0.9rem;
   color: var(--blue);
   font-size: clamp(1.8rem, 4vw, 2.5rem);
   line-height: 1.05;
 }
 
-.portfolio-class-card p,
-.admin-card p {
+.portfolio-class-card p{
   flex: 1;
   color: #dbeafe;
   font-size: 1rem;
 }
 
-.admin-login {
-  max-width: 680px;
-  display: grid;
-  gap: 1rem;
-  margin: 0 auto 2rem;
-  padding: clamp(1.4rem, 4vw, 2rem);
-}
 
-.admin-login h2 {
-  color: var(--text);
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
-}
 
-.admin-login p,
-.admin-message {
-  color: var(--muted);
-}
 
-.admin-login label {
-  display: grid;
-  gap: 0.45rem;
-  color: var(--text);
-  font-weight: 800;
-}
 
-.admin-login input {
-  width: 100%;
-  border: 1px solid rgba(125, 211, 252, 0.24);
-  border-radius: 8px;
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.075);
-  font: inherit;
-  padding: 0.82rem 0.9rem;
-  outline: none;
-}
 
-.admin-login input:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.13);
-}
 
-.admin-message.error {
-  color: #fecaca;
-}
 
-.admin-message.success {
-  color: #bbf7d0;
-}
 
-.admin-panel {
-  padding: clamp(1.4rem, 4vw, 2rem);
-}
 
 .dashboard-topbar {
   display: flex;
@@ -1840,22 +1777,7 @@ b,
   color: #dbeafe;
 }
 
-.admin-lock {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: -0.5rem 0 2rem;
-  border: 1px solid rgba(250, 204, 21, 0.28);
-  border-radius: 8px;
-  padding: 1rem;
-  background: rgba(250, 204, 21, 0.08);
-}
 
-.admin-lock span {
-  flex: 1;
-  color: #dbeafe;
-}
 
 .locked-form {
   opacity: 0.52;
@@ -1867,24 +1789,14 @@ b,
   opacity: 0.65;
 }
 
-.admin-login-compact {
-  max-width: 980px;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-}
 
-.admin-login-compact label,
-.admin-login-compact .submit-btn {
-  display: none;
-}
 
 .course-video-section {
   padding-top: 4rem;
 }
 
 @media (max-width: 980px) {
-  .portfolio-class-grid,
-  .admin-grid {
+  .portfolio-class-grid{
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1901,8 +1813,7 @@ b,
 }
 
 @media (max-width: 640px) {
-  .portfolio-class-grid,
-  .admin-grid {
+  .portfolio-class-grid{
     grid-template-columns: 1fr;
   }
 
@@ -1917,10 +1828,6 @@ b,
     grid-template-columns: 1fr;
   }
 
-  .admin-lock {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }
 
 /* Cursor and accent correction */
@@ -1942,7 +1849,6 @@ b,
 .course-card,
 .portfolio-card,
 .portfolio-class-card,
-.admin-card,
 .room-card,
 .turma,
 .class-panel,
@@ -2011,7 +1917,6 @@ label {
 .Turmas,
 .class-panel h2,
 .portfolio-class-card h3,
-.admin-card h3,
 .student-meta,
 .slide-placeholder strong,
 .flashcard-label,
@@ -2082,7 +1987,6 @@ b {
 .course-card,
 .portfolio-card,
 .portfolio-class-card,
-.admin-card,
 .dashboard-class-card,
 .room-card,
 .turma,
@@ -2100,7 +2004,6 @@ b {
 .course-card:hover,
 .portfolio-card:hover,
 .portfolio-class-card:hover,
-.admin-card:hover,
 .dashboard-class-card:hover,
 .room-card:hover,
 .turma:hover,
@@ -2114,7 +2017,6 @@ b {
 .course-card::after,
 .portfolio-card::after,
 .portfolio-class-card::after,
-.admin-card::after,
 .dashboard-class-card::after,
 .room-card::after,
 .turma::after,
@@ -2153,7 +2055,6 @@ b {
 .course-card:hover::after,
 .portfolio-card:hover::after,
 .portfolio-class-card:hover::after,
-.admin-card:hover::after,
 .dashboard-class-card:hover::after,
 .room-card:hover::after,
 .turma:hover::after,
@@ -2166,7 +2067,6 @@ b {
 .course-card.card-button-near,
 .portfolio-card.card-button-near,
 .portfolio-class-card.card-button-near,
-.admin-card.card-button-near,
 .dashboard-class-card.card-button-near,
 .room-card.card-button-near,
 .turma.card-button-near,
@@ -2182,7 +2082,6 @@ b {
 .course-card.card-button-near::after,
 .portfolio-card.card-button-near::after,
 .portfolio-class-card.card-button-near::after,
-.admin-card.card-button-near::after,
 .dashboard-class-card.card-button-near::after,
 .room-card.card-button-near::after,
 .turma.card-button-near::after,
@@ -2231,30 +2130,9 @@ b {
   outline: none !important;
 }
 
-.admin-section {
-  padding-top: 4rem;
-  background:
-    linear-gradient(180deg, rgba(7, 17, 32, 0.98), rgba(10, 22, 40, 0.98)),
-    radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.18), transparent 30%);
-}
 
-.admin-login {
-  max-width: 840px;
-  grid-template-columns: 1.15fr 0.85fr auto;
-  align-items: end;
-  border-color: rgba(255, 193, 7, 0.26);
-}
 
-.admin-login h2 {
-  color: #ffc107;
-}
 
-.admin-panel {
-  border-color: rgba(125, 211, 252, 0.28);
-  background:
-    linear-gradient(145deg, rgba(13, 30, 54, 0.96), rgba(7, 17, 32, 0.94)),
-    rgba(15, 31, 53, 0.9);
-}
 
 .dashboard-topbar {
   align-items: center;
@@ -2410,211 +2288,14 @@ b {
   background: #050814;
 }
 
-.carousel-slide[data-user-slide] img,
-.carousel-slide[data-user-slide] video {
-  width: 100%;
-  height: clamp(240px, 48vw, 480px);
-  max-height: 72vh;
-  border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(15, 37, 87, 0.72), rgba(5, 8, 20, 0.98));
-  object-fit: contain;
-  object-position: center;
-}
-
-.user-media-frame {
-  position: relative;
-  display: grid;
-  background: #050814;
-}
-
-.user-slide-title {
-  border-top: 1px solid rgba(125, 211, 252, 0.18);
-  padding: 0.8rem 1rem;
-  color: #ffc107;
-  background: rgba(5, 8, 20, 0.96);
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 900;
-  text-align: center;
-}
-
-.carousel-slide:not([data-user-slide]) img,
-.carousel-slide:not([data-user-slide]) .slide-placeholder {
+.carousel-slide img,
+.carousel-slide .slide-placeholder {
   height: clamp(260px, 52vw, 520px);
   max-height: 72vh;
 }
-
-.carousel-slide[data-user-slide] .slide-caption {
-  padding-right: 4.5rem;
-}
-
 @media (max-width: 640px) {
-  .carousel-slide[data-user-slide] img,
-  .carousel-slide[data-user-slide] video,
-  .carousel-slide:not([data-user-slide]) img,
-  .carousel-slide:not([data-user-slide]) .slide-placeholder {
-    height: clamp(210px, 64vw, 340px);
-  }
-
-  .carousel-remove-btn {
-    width: 32px;
-    height: 32px;
-    top: 10px;
-    right: 10px;
-    font-size: 1.35rem;
-  }
-}
-
-.carousel-remove-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 6;
-  width: 38px;
-  height: 38px;
-  display: none;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-  color: #ffffff;
-  background: #dc2626;
-  font-size: 1.65rem;
-  font-weight: 900;
-  line-height: 1;
-  box-shadow: 0 12px 26px rgba(220, 38, 38, 0.35);
-}
-
-.admin-unlocked .carousel-slide[data-user-slide] .carousel-remove-btn {
-  display: grid;
-}
-
-.carousel-remove-btn:hover {
-  background: #ef4444;
-}
-
-.admin-secret-trigger {
-  position: fixed;
-  right: 12px;
-  bottom: 12px;
-  z-index: 10020;
-  width: 18px;
-  height: 18px;
-  border: 1px solid rgba(125, 211, 252, 0.28);
-  border-radius: 50%;
-  background: rgba(56, 189, 248, 0.08);
-  opacity: 0.28;
-}
-
-.admin-secret-trigger:hover,
-.admin-unlocked .admin-secret-trigger {
-  opacity: 0.78;
-  border-color: rgba(255, 193, 7, 0.45);
-  background: rgba(255, 193, 7, 0.14);
-}
-
-.admin-login-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 10030;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgba(3, 7, 18, 0.72);
-  backdrop-filter: blur(8px);
-}
-
-.admin-login-modal[hidden] {
-  display: none;
-}
-
-.admin-login-box {
-  width: min(440px, 100%);
-  border: 1px solid rgba(125, 211, 252, 0.28);
-  border-radius: 8px;
-  padding: 1.25rem;
-  background:
-    linear-gradient(145deg, rgba(15, 37, 87, 0.96), rgba(7, 17, 32, 0.96));
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.44);
-}
-
-.admin-login-box span,
-.admin-media-head span,
-.admin-media-note {
-  color: var(--muted);
-  font-size: 0.86rem;
-}
-
-.admin-login-box h2 {
-  margin: 0.35rem 0;
-  color: #ffc107;
-  font-size: 2rem;
-}
-
-.admin-login-box label,
-.admin-media-form label {
-  display: grid;
-  gap: 0.4rem;
-  color: #eaf6ff;
-  font-weight: 800;
-}
-
-.admin-login-box input,
-.admin-media-form input {
-  width: 100%;
-  border: 1px solid rgba(125, 211, 252, 0.24);
-  border-radius: 8px;
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.075);
-  font: inherit;
-  padding: 0.78rem 0.85rem;
-  outline: none;
-}
-
-.admin-login-actions {
-  display: flex;
-  gap: 0.7rem;
-  margin-top: 1rem;
-}
-
-.admin-media-tools {
-  margin-top: 1rem;
-  border: 1px dashed rgba(255, 193, 7, 0.32);
-  border-radius: 8px;
-  padding: 1rem;
-  background: rgba(255, 193, 7, 0.06);
-}
-
-.admin-media-tools[hidden] {
-  display: none;
-}
-
-.admin-media-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.85rem;
-}
-
-.admin-media-head strong {
-  color: #ffc107 !important;
-}
-
-.admin-media-form {
-  display: grid;
-  grid-template-columns: minmax(160px, 1fr) minmax(180px, 1.1fr) minmax(180px, 1fr) auto auto;
-  align-items: end;
-  gap: 0.8rem;
-}
-
-.admin-media-note {
-  margin-top: 0.6rem;
-}
-
-@media (max-width: 900px) {
-  .admin-media-form {
-    grid-template-columns: 1fr;
-  }
+  .carousel-slide img,
+  .carousel-slide .slide-placeholder { height: clamp(210px, 64vw, 340px); }
 }
 
 .portfolio-page-section .section-header {
@@ -2634,7 +2315,6 @@ b {
 }
 
 @media (max-width: 980px) {
-  .admin-login,
   .dashboard-actions,
   .dashboard-layout,
   .portfolio-overview-grid {
@@ -2760,21 +2440,6 @@ b {
   width: 38px;
   height: 38px;
   font-size: 1.25rem;
-}
-
-.supabase-login-fields {
-  display: grid;
-  gap: 0.75rem;
-  border: 1px solid rgba(125, 211, 252, 0.16);
-  border-radius: 8px;
-  padding: 0.9rem;
-  background: rgba(7, 17, 32, 0.58);
-}
-
-.supabase-login-fields > span {
-  color: var(--yellow);
-  font-size: 0.86rem;
-  font-weight: 900;
 }
 
 @media (max-width: 860px) {
