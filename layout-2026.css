@@ -312,3 +312,22 @@ body.site-2026 {
 .site-2026 .visit-copy .site-link{margin-top:auto;padding-top:12px}
 @media(max-width:900px) and (min-width:641px){.site-2026 .visit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.site-2026 .maratona-recognition{gap:12px;padding:13px}.site-2026 .maratona-recognition>.ui-icon{width:30px;height:30px;flex-basis:30px}}
+
+/* Reconhecimento institucional na página inicial */
+.site-2026 .award-dialog{width:min(730px,calc(100% - 36px))}
+.award-heading{display:flex;align-items:center;gap:15px;min-width:0}
+.award-trophy{width:64px;height:64px;flex:0 0 64px;border:1px solid var(--fp-yellow);border-radius:15px;color:var(--fp-yellow);background:rgba(242,201,76,.09);display:grid;place-items:center}
+.award-trophy .ui-icon{width:38px;height:38px}
+.award-header h2{color:#F8FAFC}
+.award-header p{color:var(--fp-yellow);font-weight:700}
+.award-body{color:var(--fp-text);font-size:.94rem;line-height:1.65}
+.award-body>p{margin:0}
+.award-students{list-style:none;padding:0;margin:18px 0;display:grid;gap:9px}
+.award-students li{display:flex;align-items:center;gap:12px;border:1px solid var(--fp-border);border-left:3px solid var(--fp-yellow);border-radius:9px;background:var(--fp-section);padding:12px}
+.award-medal{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border-radius:50%;background:var(--fp-yellow);color:var(--fp-navy)}
+.award-medal svg{width:23px;height:23px}
+.award-students li strong{display:block;color:var(--fp-text);font-size:1rem;line-height:1.3}
+.award-students li div>span{display:block;color:var(--fp-muted);font-size:.82rem;margin-top:3px}
+.award-footer{gap:10px;flex-wrap:wrap}
+.site-2026 .award-open{background:none;border:0;padding:0;color:var(--fp-link);font:inherit;font-size:.86rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer}
+@media(max-width:700px){.site-2026 .award-dialog{width:calc(100% - 20px)}.award-heading{gap:9px}.award-trophy{width:40px;height:40px;flex-basis:40px;border-radius:9px}.award-trophy .ui-icon{width:25px;height:25px}.award-body{font-size:.88rem}.award-students li{padding:10px;gap:9px}.award-footer .site-btn{padding:9px 12px;flex:1;font-size:.83rem}}
