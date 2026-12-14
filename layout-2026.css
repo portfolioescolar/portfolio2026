@@ -184,3 +184,22 @@ body.site-2026 {
   .site-2026 .photo-lightbox .photo-next { right:16px; }
   .site-2026 .photo-lightbox .photo-counter { bottom:21px; }
 }
+
+/* Menu principal: cursos, projetos e visitas técnicas */
+.site-nav .course-menu{position:relative}
+.site-nav .course-menu[open]>summary{background:rgba(242,201,76,.13);color:var(--fp-yellow)}
+.site-nav .course-menu[data-current]>summary{background:var(--fp-yellow);color:var(--fp-navy)}
+.site-nav .course-menu[open]>summary .ui-icon{transform:rotate(180deg)}
+.site-nav .menu-panel{min-width:248px;max-height:min(65vh,520px);overflow:auto;overscroll-behavior:contain;white-space:normal;padding:7px}
+.site-nav .menu-panel a{font-size:.9rem;line-height:1.35;padding:10px 12px}
+.site-nav .menu-group{border-top:1px solid var(--fp-border);padding:6px 0;margin-top:3px}
+.site-nav .menu-group-title{display:block;font-size:.73rem;letter-spacing:.065em;text-transform:uppercase;font-weight:800;color:var(--fp-muted);padding:6px 12px 3px}
+.site-nav .menu-group a{padding-left:22px}
+.site-nav .projects-menu .menu-panel{min-width:270px}
+.site-nav .visits-menu .menu-panel{min-width:210px}
+@media(max-width:640px){
+ .site-nav{position:relative;justify-content:center;gap:2px}
+ .site-nav .course-menu{position:static}
+ .site-nav .menu-panel{top:calc(100% + 8px);left:0;right:0;min-width:0!important;max-width:100%;max-height:60vh}
+ .site-nav>a,.site-nav .course-menu>summary{padding:7px 6px;font-size:clamp(.72rem,3vw,.85rem)}
+}

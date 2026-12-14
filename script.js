@@ -743,12 +743,36 @@ renderAllCarouselMedia().then(() => {
   };
   setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   button?.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
-  document.addEventListener("click", event => {
-    document.querySelectorAll(".course-menu[open]").forEach(menu => {
-      if (!menu.contains(event.target)) menu.removeAttribute("open");
+  const menus = [...document.querySelectorAll(".site-nav .course-menu")];
+  menus.forEach(menu => {
+    menu.querySelector("summary")?.addEventListener("click", () => {
+      if (!menu.open) menus.forEach(other => { if (other !== menu) other.open = false; });
+    });
+    menu.addEventListener("click", event => {
+      if (event.target.closest(".menu-panel a")) menu.open = false;
     });
   });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") document.querySelectorAll(".course-menu[open]").forEach(menu => menu.removeAttribute("open"));
+  document.addEventListener("click", event => {
+    menus.forEach(menu => { if (!menu.contains(event.target)) menu.open = false; });
   });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    menus.forEach(menu => {
+      if (menu.open) { menu.open = false; menu.querySelector("summary")?.focus(); }
+    });
+  });
+  const openVisitFromHash = () => {
+    const key = location.hash.slice(1);
+    if (!["ciee", "fiap", "sebrae"].includes(key)) return;
+    const card = document.getElementById(key);
+    if (card?.matches("[data-gallery]")) card.click();
+  };
+  window.addEventListener("hashchange", openVisitFromHash);
+  document.querySelectorAll('.visits-menu a[href*="#"]').forEach(link => {
+    link.addEventListener("click", () => {
+      const target = new URL(link.href, location.href);
+      if (target.pathname === location.pathname && target.hash === location.hash) openVisitFromHash();
+    });
+  });
+  openVisitFromHash();
 })();
