@@ -1,28 +1,106 @@
 # Portfólio dos Cursos Técnicos – 2026
 
-## E.E. Fernando Pessoa
+**E.E. Fernando Pessoa — São Paulo/SP**
 
-Este repositório tem como objetivo reunir, organizar e compartilhar o portfólio de atividades, projetos e experiências desenvolvidos ao longo do ano letivo de 2026 pelos estudantes dos cursos técnicos da E.E. Fernando Pessoa, em São Paulo.
+Portfólio institucional das atividades, dos projetos e das experiências dos estudantes dos cursos técnicos em Administração e Desenvolvimento de Sistemas, integrados ao Ensino Médio. A iniciativa valoriza o protagonismo estudantil, a aprendizagem prática, as competências profissionais e a aproximação com o mundo do trabalho.
 
-### Cursos técnicos
+**Site publicado:** https://portfolioescolar.github.io/portfolio2026/
 
-- Administração
-- Desenvolvimento de Sistemas
+## Páginas e conteúdo
 
-### Objetivo do portfólio
+| Página | Conteúdo | Fotografias nas galerias |
+| --- | --- | ---: |
+| [Início](https://portfolioescolar.github.io/portfolio2026/) | Apresentação, destaques, informações sobre os cursos e reconhecimento da Maratona Tech | — |
+| [Administração](https://portfolioescolar.github.io/portfolio2026/adm.html) | Trabalhos de Conclusão de Curso (14); Culminância (registros em breve) | 14 |
+| [Desenvolvimento de Sistemas](https://portfolioescolar.github.io/portfolio2026/ds.html) | Trabalhos de Conclusão de Curso (18); Culminância (12); Maratona Tech (14); Gamificação (14) | 58 |
+| [Visitas técnicas](https://portfolioescolar.github.io/portfolio2026/portfolio.html) | Feira do Empreendedor – Sebrae (7); Expo CIEE (8); FIAP Open Day (18) | 33 |
 
-O portfólio busca valorizar o protagonismo estudantil, registrar as aprendizagens e evidenciar as competências técnicas, profissionais e socioemocionais desenvolvidas durante a formação.
+Total em 14/12/2026: **105 fotografias distintas**, além do logotipo da escola. Banners e cards reutilizam fotografias das galerias.
 
-Este espaço destina-se à divulgação de projetos, atividades práticas, ações interdisciplinares e experiências educacionais que aproximam os conhecimentos adquiridos em sala de aula das demandas do mundo do trabalho.
+## Recursos
 
-A iniciativa também busca reconhecer o empenho dos estudantes e professores, fortalecer a visibilidade da educação profissional e compartilhar com a comunidade escolar os resultados do trabalho desenvolvido ao longo de 2026.
+- Layout responsivo, menu retrátil em telas menores e temas claro e escuro.
+- Galerias de visitas abertas pelos cards e ampliação de fotografias com navegação, teclado e gestos.
+- Janela de apresentação das disciplinas dos cursos e reconhecimento dos estudantes finalistas da Maratona Tech.
+- Carregamento sob demanda das fotografias das galerias e prioridade para os banners.
+- Exibição integral das fotos de Gamificação, preservando seu enquadramento.
 
-### Estrutura e execução
+## Tecnologias
 
-O portfólio é um site estático desenvolvido em HTML, CSS e JavaScript, com fotografias armazenadas em `img/` e identidade visual documentada em `docs/IDENTIDADE_VISUAL.md`.
+HTML5, CSS3 e JavaScript, sem frameworks, banco de dados, autenticação ou dependências de produção. Publicação estática pelo GitHub Pages. A preferência de tema é guardada no navegador; o aviso de reconhecimento utiliza armazenamento de sessão.
 
-- Publicação pelo GitHub Pages, sem serviços externos de persistência.
-- Galerias, navegação por fotografias e alternância de tema executadas diretamente no navegador.
-- A preferência de tema é armazenada somente no navegador.
-- Para executar localmente, use `npm run dev` e abra o endereço informado pelo servidor local, ou utilize uma extensão de servidor estático no VS Code.
-- Para atualizar conteúdo ou fotografias, edite os arquivos do repositório e publique as alterações no GitHub.
+## Organização do repositório
+
+```text
+portfolio2026/
+├── index.html              # Página inicial
+├── adm.html                # Administração
+├── ds.html                 # Desenvolvimento de Sistemas
+├── portfolio.html          # Visitas técnicas
+├── styles.css              # Estilos fundamentais
+├── layout-2026.css         # Layout, temas e responsividade
+├── script.js               # Navegação, galerias, tema e interações
+├── image-variants.js       # Manifesto de variantes responsivas
+├── img/
+│   ├── logo_fp_png.png
+│   ├── adm/tcc/
+│   ├── ds/
+│   │   ├── tcc/
+│   │   ├── culminancia/
+│   │   ├── maratona/
+│   │   └── premios/        # Gamificação
+│   └── visitas/
+│       ├── sebrae/
+│       ├── ciee/
+│       └── fiap/
+├── docs/                   # Identidade visual e otimização mobile
+├── tools/                  # Gerador de imagens e testes de navegador
+├── .github/workflows/       # Automação de otimização e auditoria
+├── .vscode/settings.json   # Configuração do Live Server
+├── .nojekyll               # Publicação estática no GitHub Pages
+├── package.json            # Comando do servidor de desenvolvimento
+└── server.js               # Servidor HTTP local com recarregamento
+```
+
+## Executar localmente
+
+Com Git e uma versão recente do Node.js instalados:
+
+```bash
+git clone https://github.com/portfolioescolar/portfolio2026.git
+cd portfolio2026
+npm run dev
+```
+
+Abra o endereço informado pelo terminal (normalmente http://127.0.0.1:5500/index.html). Não é necessário executar `npm install`. Também é possível usar o Live Server do VS Code ou `python -m http.server 8000`.
+
+Para atualizar uma cópia local existente:
+
+```bash
+git pull origin main
+```
+
+## Atualizar conteúdo e fotografias
+
+1. Adicione as fotografias na pasta correspondente em `img/`.
+2. Atualize a galeria em `adm.html` ou `ds.html`; para visitas técnicas, atualize a lista correspondente em `script.js`.
+3. Atualize o contador de registros da seção, os textos alternativos e, se necessário, a capa do card ou banner.
+4. Confira as referências, a exibição em telas pequenas e o funcionamento da ampliação antes de publicar.
+5. Envie as alterações para a branch `main`.
+
+Evite arquivos temporários, fotografias idênticas e dados pessoais desnecessários. Publique imagens dos estudantes conforme as autorizações e as orientações institucionais aplicáveis.
+
+## Manutenção e qualidade
+
+- [Identidade visual](docs/IDENTIDADE_VISUAL.md): paleta institucional, temas e diretrizes de layout.
+- [Otimização mobile](docs/OTIMIZACAO_MOBILE.md): geração opcional de variantes WebP, testes com Playwright e auditoria Lighthouse.
+
+Os JPEGs originais permanecem disponíveis para ampliação. O manifesto de variantes está vazio na revisão atual; o site funciona com as imagens originais. As ferramentas de manutenção e o workflow foram preservados para uso futuro e não são necessários para acessar o site publicado.
+
+## Publicação
+
+O site é servido pelo GitHub Pages a partir do conteúdo estático do repositório. As atualizações da branch `main` devem ser verificadas no ambiente publicado após a implantação.
+
+---
+
+© 2026 E.E. Fernando Pessoa — Educação Profissional | Protagonismo Estudantil | Mundo do Trabalho.

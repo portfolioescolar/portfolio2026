@@ -2,7 +2,7 @@
   "name": "portfolio-tecnico-fernando-pessoa",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfólio técnico da E.E.E.I. Fernando Pessoa para GitHub Pages.",
+  "description": "Portfólio dos cursos técnicos da E.E. Fernando Pessoa para GitHub Pages.",
   "scripts": {
     "dev": "node server.js"
   }

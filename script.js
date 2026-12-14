@@ -37,7 +37,7 @@
     "img/visitas/fiap/fs.jpeg",
     "img/visitas/fiap/g.jpeg",
     "img/visitas/fiap/ggggggg.jpeg",
-    "img/visitas/fiap/llllll.jpeg",
+
     "img/visitas/fiap/s.jpeg",
     "img/visitas/fiap/z.jpeg"
   ]

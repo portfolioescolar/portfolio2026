@@ -413,14 +413,6 @@ body.site-2026 {
 }
 @media(hover:hover) and (pointer:fine){.site-2026 .gallery-grid img:hover,.site-2026 .course-photo-grid img:hover{filter:brightness(1.04)}}
 
-/* Banners ilustrados: manter títulos e elementos gráficos inteiros, sem recorte diagonal. */
-.site-2026 .hero-media.illustrated-banner{clip-path:none;padding:0;background:#0B1F3A;display:flex;align-items:center;justify-content:center}
-.site-2026 .hero-media.illustrated-banner img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;clip-path:none}
-.site-2026 .hero-media.illustrated-banner::after{display:none}
-@media(max-width:640px){
- .site-2026 .hero-media.illustrated-banner{min-height:0;aspect-ratio:auto}
- .site-2026 .hero-media.illustrated-banner img{position:static;width:100%;height:auto}
-}
 
 /* Prioriza a parte superior da foto do Sebrae no banner inicial. */
 .site-2026 .home-hero .hero-media img{object-position:center top}
