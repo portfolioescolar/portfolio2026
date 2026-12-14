@@ -218,3 +218,34 @@
   });
   openVisitFromHash();
 })();
+
+/* Apresentação dos cursos: diálogo nativo, sem dependências externas. */
+(() => {
+  const dialog = document.getElementById("courses-dialog");
+  const trigger = document.querySelector("[data-open-courses]");
+  if (!dialog || !trigger) return;
+  let previousOverflow = "";
+  let pressedBackdrop = false;
+  const open = () => {
+    if (dialog.open) return;
+    previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    dialog.querySelector(".courses-dialog-body")?.scrollTo(0, 0);
+  };
+  const close = () => { if (dialog.open) dialog.close(); };
+  trigger.addEventListener("click", open);
+  dialog.querySelectorAll("[data-close-courses]").forEach(button => button.addEventListener("click", close));
+  dialog.addEventListener("pointerdown", event => { pressedBackdrop = event.target === dialog; });
+  dialog.addEventListener("click", event => {
+    if (pressedBackdrop && event.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) close();
+    }
+    pressedBackdrop = false;
+  });
+  dialog.addEventListener("close", () => {
+    document.body.style.overflow = previousOverflow;
+    trigger.focus({preventScroll:true});
+  });
+})();
