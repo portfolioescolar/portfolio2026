@@ -518,3 +518,29 @@ body.site-2026 {
 .site-2026 .course-video-grid figcaption{padding:12px 14px;color:var(--fp-text);font-size:.87rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .site-2026 .course-video-grid figcaption a{color:var(--fp-link);text-decoration:underline}
 @media(max-width:640px){.site-2026 .course-video-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Padrão editorial e tipográfico compartilhado pelas cinco páginas. */
+.site-2026{
+  --fp-heading-size:clamp(2rem,3.3vw,3.3rem);
+  --fp-section-heading-size:clamp(1.4rem,2vw,1.95rem);
+  --fp-card-heading-size:clamp(1.05rem,1.3vw,1.18rem);
+  --fp-body-size:clamp(.98rem,1.08vw,1.05rem);
+  --fp-card-text-size:clamp(.9rem,1vw,.98rem);
+  --fp-body-leading:1.75;
+}
+.site-2026 .hero-copy h1,.site-2026 .about-school-copy h1{font-size:var(--fp-heading-size);font-weight:800;line-height:1.13;letter-spacing:-.035em}
+.site-2026 .section-title h2{font-size:var(--fp-section-heading-size);font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.site-2026 .hero-copy p,.site-2026.course-page .course-hero .hero-copy>p{font-size:var(--fp-body-size);line-height:1.65}
+.site-2026.course-page .course-section-intro>.course-project-description,.site-2026 .about-school-copy p,.site-2026 .about-course-description,.site-2026 .about-courses-intro,.site-2026 .section-title p{font-size:var(--fp-body-size);line-height:var(--fp-body-leading)}
+.site-2026.course-page .course-section-intro>.course-project-description{text-align:left;hyphens:none}
+.site-2026 .featured-card h3,.site-2026 .project-dialog-copy h4,.site-2026 .visit-copy>strong{font-size:var(--fp-card-heading-size);font-weight:750;line-height:1.3;letter-spacing:-.015em;overflow-wrap:anywhere}
+.site-2026 .featured-card p,.site-2026 .project-dialog-copy p,.site-2026 .visit-desc,.site-2026 .course-info-description{font-size:var(--fp-card-text-size);line-height:1.6}
+.site-2026 .about-course-heading h3{font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:750;line-height:1.3}
+.site-2026 .course-section-heading .photo-count,.site-2026 .project-dialog-meta>span:first-child{font-size:.85rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.site-2026 .course-section-heading{flex-wrap:wrap}
+.site-2026 .course-section-heading h2{flex:1 1 260px;min-width:0}
+.site-2026 .course-section-heading .photo-count{white-space:normal}
+@media(max-width:640px){
+ .site-2026{--fp-heading-size:clamp(1.9rem,7.6vw,2.65rem);--fp-section-heading-size:clamp(1.35rem,5vw,1.7rem)}
+ .site-2026 .course-section-heading h2{flex-basis:100%}
+}

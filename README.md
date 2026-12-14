@@ -12,8 +12,8 @@ Portfólio institucional das atividades, dos projetos e das experiências dos es
 | --- | --- | ---: |
 | [Início](https://portfolioescolar.github.io/portfolio2026/) | Apresentação, destaques, informações sobre os cursos e reconhecimento da Maratona Tech | — |
 | [Administração](https://portfolioescolar.github.io/portfolio2026/adm.html) | Trabalhos de Conclusão de Curso (14); Culminância — Conexão Empresarial: da Ideia à Logística (8 fotos e 2 vídeos) | 22 |
-| [Desenvolvimento de Sistemas](https://portfolioescolar.github.io/portfolio2026/ds.html) | Trabalhos de Conclusão de Curso (18); Culminância (12); Maratona Tech (14); Gamificação (14) | 58 |
-| [Visitas técnicas](https://portfolioescolar.github.io/portfolio2026/portfolio.html) | Feira do Empreendedor – Sebrae (7); Expo CIEE (8); FIAP Open Day (18) | 33 |
+| [Desenvolvimento de Sistemas](https://portfolioescolar.github.io/portfolio2026/ds.html) | Trabalhos de Conclusão de Curso (18); Culminância — ExpoDev Systems (12); Maratona Tech (14); Gamificação (14) | 58 |
+| [Visitas técnicas](https://portfolioescolar.github.io/portfolio2026/portfolio.html) | Feira do Empreendedor — Sebrae (7); Expo CIEE (8); FIAP Open Day (18) | 33 |
 | [Sobre](https://portfolioescolar.github.io/portfolio2026/sobre.html) | Apresentação institucional da escola, equipe gestora, cursos técnicos, equipes docentes e referências oficiais | — |
 
 Total em 14/12/2026: **113 fotografias distintas**, além de dois vídeos da culminância de Administração e do logotipo da escola. Banners e cards reutilizam fotografias das galerias.
@@ -22,7 +22,7 @@ Total em 14/12/2026: **113 fotografias distintas**, além de dois vídeos da cul
 
 - Página institucional com informações oficiais da escola e apresentação da equipe gestora e das equipes dos cursos técnicos.
 
-- Layout responsivo, menu retrátil em telas menores e temas claro e escuro.
+- Layout responsivo, menu retrátil em telas menores e temas claro e escuro, com padrão tipográfico e editorial compartilhado entre as páginas.
 - Galerias de visitas abertas pelos cards e ampliação de fotografias com navegação, teclado e gestos.
 - Janela de apresentação das disciplinas dos cursos, catálogo de projetos com seis cards e links diretos para as seções, e reconhecimento dos estudantes finalistas da Maratona Tech.
 - Carregamento sob demanda das fotografias das galerias e prioridade para os banners.
