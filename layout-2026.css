@@ -421,32 +421,3 @@ body.site-2026 {
  .site-2026 .hero-media.illustrated-banner{min-height:0;aspect-ratio:auto}
  .site-2026 .hero-media.illustrated-banner img{position:static;width:100%;height:auto}
 }
-
-/* Banners de largura total na página inicial e nas visitas técnicas. */
-.site-2026 .site-hero.full-width-banner{
-  display:block;width:100%;min-height:0;overflow:visible;background:var(--fp-bg);
-}
-.site-2026 .full-width-banner .banner-page-title{
-  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
-  clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;
-}
-.site-2026 .full-width-banner>.hero-media{
-  display:block;width:100%;height:auto;min-height:0;aspect-ratio:auto;
-  padding:0;clip-path:none;background:var(--fp-navy);overflow:hidden;
-}
-.site-2026 .full-width-banner>.hero-media>img{
-  display:block;position:static;width:100%;max-width:none;height:auto;
-  object-fit:contain;object-position:center;clip-path:none;
-}
-.site-2026 .full-width-banner>.hero-media::after{display:none}
-.site-2026 .full-width-banner .banner-navigation{
-  background:var(--fp-section);border-bottom:1px solid var(--fp-border);padding:14px 0;
-}
-.site-2026 .full-width-banner .banner-navigation .hero-actions{
-  margin:0 auto;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;
-}
-@media(max-width:640px){
-  .site-2026 .full-width-banner .banner-navigation{padding:10px 0}
-  .site-2026 .full-width-banner .banner-navigation .hero-actions{gap:8px}
-  .site-2026 .full-width-banner .banner-navigation .site-btn{min-height:44px}
-}
