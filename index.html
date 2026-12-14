@@ -1,130 +1,66 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Escola Estadual Fernando Pessoa</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F3A">
+  <title>Portfólio dos Cursos Técnicos – 2026 | E.E. Fernando Pessoa</title>
   <link rel="icon" href="assets/logo_fp_png.png" type="image/png">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("fp-portfolio-theme")==="dark"?"dark":"light"}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="layout-2026.css">
 </head>
-<body>
-  <header class="header">
-    <div class="container">
-      <a class="logo" href="index.html" aria-label="Página inicial">
-        <div class="logo-icon">
-          <img src="assets/logo_fp_png.png" alt="Logo Fernando Pessoa" id="leo">
-        </div>
-        <div class="logo-text">
-          <h1>E.E.E.I. Fernando Pessoa</h1>
-        </div>
-      </a>
-
-      <nav class="nav" aria-label="Navegação principal">
-        <a class="nav-btn active" href="#inicio">Início</a>
-        <a class="nav-btn" href="adm.html">Administração</a>
-        <a class="nav-btn" href="ds.html">Desenvolvimento de Sistemas</a>
-        <a class="nav-btn" href="portfolio.html">Portfólio</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="main">
-    <section id="inicio" class="section active">
-      <div class="hero">
-        <div class="container">
-          <div class="hero-content reveal">
-            <h1 class="hero-title">
-              <span class="highlight" data-admin-dblclick>Fernando</span>
-              Pessoa
-            </h1>
-
-            <p class="hero-description">
-              A Escola Estadual de Ensino Integral Fernando Pessoa, mais conhecida como
-              PEI Fernando Pessoa, tem uma história de dedicação à educação e formação
-              de jovens.
-            </p>
-
-            <p class="hero-description">
-              Este espaço apresenta os cursos técnicos de
-              <a class="highlight hero-course-link" href="adm.html">Administração</a> e
-              <a class="highlight hero-course-link" href="ds.html">Desenvolvimento de Sistemas</a>,
-              reunindo produções, projetos e registros das turmas.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-section" id="portfolio">
-        <div class="container">
-          <div class="about-grid">
-            <article class="stat-card reveal">
-              <div class="stat-icon">ADM</div>
-              <h3>Administração</h3>
-              <p>
-                Curso técnico voltado para comunicação, planejamento, organização,
-                documentos, finanças, logística e rotinas administrativas.
-              </p>
-              <a class="course-arrow" href="adm.html">Abrir página →</a>
-            </article>
-
-            <article class="stat-card reveal">
-              <div class="stat-icon">DS</div>
-              <h3>Desenvolvimento de Sistemas</h3>
-              <p>
-                Curso técnico voltado para lógica de programação, desenvolvimento web,
-                banco de dados, documentação, testes e criação de sistemas.
-              </p>
-              <a class="course-arrow" href="ds.html">Abrir página →</a>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <div class="portfolio-section">
-        <div class="container">
-          <div class="section-header reveal">
-            <h2>Portfólio dos cursos técnicos</h2>
-            <p>
-              Área preparada para inserir nomes dos alunos, links de projetos, fotos,
-              vídeos, currículos, apresentações e trabalhos desenvolvidos nas turmas.
-            </p>
-          </div>
-
-          <div class="courses-grid">
-            <article class="course-card reveal">
-              <div class="course-icon">DS</div>
-              <h3>Projetos de DS</h3>
-              <p>
-                Sites, sistemas, aplicativos, banco de dados, interfaces, documentação e
-                projetos publicados no GitHub.
-              </p>
-              <a class="course-arrow" href="portfolio.html#ds">Ver turmas →</a>
-            </article>
-
-            <article class="course-card reveal">
-              <div class="course-icon">ADM</div>
-              <h3>Projetos de ADM</h3>
-              <p>
-                Planos de negócio, pesquisas, apresentações, organização de empresas,
-                gestão e trabalhos de empreendedorismo.
-              </p>
-              <a class="course-arrow" href="portfolio.html#adm">Ver turmas →</a>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <div class="video-section">
-        <div class="container">
-          <div class="video-box reveal">
-            <h2>Registro visual</h2>
-            <video src="Jonatas.mp4" controls preload="metadata"></video>
-          </div>
-        </div>
+<body class="site-2026">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header header">
+  <div class="site-container header-inner">
+    <a class="school-brand" href="index.html" aria-label="E.E. Fernando Pessoa — página inicial">
+      <img src="assets/logo_fp_png.png" alt="Logotipo da E.E. Fernando Pessoa" loading="eager" decoding="async">
+      <span><strong>E.E. Fernando Pessoa</strong><small>Educação Profissional</small></span>
+    </a>
+    <span class="brand-divider" aria-hidden="true"></span>
+    <a class="portfolio-brand" href="index.html">Portfólio dos<br>Cursos Técnicos – 2026</a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a class="current" aria-current="page" href="index.html">Início</a>
+      <a href="index.html#projetos">Projetos</a>
+      <details class="course-menu">
+        <summary>Cursos <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="menu-panel"><a href="adm.html">Administração</a><a href="ds.html">Desenvolvimento de Sistemas</a></div>
+      </details>
+      <a href="index.html#sobre">Sobre</a>
+      <a  href="portfolio.html">Galeria</a>
+    </nav>
+    <button class="theme-toggle site-theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema"><span data-theme-symbol><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span></button>
+  </div>
+</header>
+  <main id="conteudo" class="site-main">
+  <section class="site-hero home-hero">
+  <div class="hero-copy"><span class="site-eyebrow">PORTFÓLIO ESCOLAR</span><h1>Portfólio dos<br>Cursos Técnicos – 2026</h1><p>Conheça os projetos, atividades e experiências desenvolvidos pelos estudantes dos cursos técnicos da <span data-admin-dblclick>E.E. Fernando Pessoa</span>.</p><div class="hero-actions"><a class="site-btn primary" href="#projetos"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15 9 12m3 3c3 0 8-5 8-11-6 0-11 5-11 8l-4 1-2 4 5-1 1 5 4-2 1-4"/><path d="M15 9h.01M4 20l2-2"/></svg>Explorar Projetos</a><a class="site-btn secondary" href="#sobre"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg>Conhecer os Cursos</a></div></div>
+  <div class="hero-media"><img src="img/ds/culminancia/WhatsApp%20Image%202026-12-10%20at%2017.00.57.jpeg" alt="Registro de atividade dos cursos técnicos" loading="eager" decoding="async"></div>
+</section>
+  <div class="site-container">
+    <section class="institution-strip" id="sobre" aria-label="Sobre o portfólio e os cursos">
+      <div class="strip-item"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-4m-7-3a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-8a4 4 0 0 1 0 8"/></svg><div><h2>Protagonismo Estudantil</h2><p>Projetos criados por nossos estudantes</p></div></div>
+      <div class="strip-item"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="1"/><path d="m4 16-2 4h20l-2-4M9 20h6"/></svg><div><h2>Formação Técnica</h2><p><a href="adm.html">Administração</a> e <a href="ds.html">Desenvolvimento de Sistemas</a></p></div></div>
+      <div class="strip-item"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7m-6-5 2 2 3-3"/></svg><div><h2>Educação Profissional</h2><p>Conhecimento, prática e mundo do trabalho</p></div></div>
+    </section>
+    <section class="featured-section" id="projetos">
+      <div class="section-title"><h2>Projetos em Destaque</h2><a class="site-link" href="ds.html#projetos">Ver mais projetos <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+      <div class="featured-grid">
+        <article class="featured-card"><img src="img/adm/tcc/WhatsApp%20Image%202026-12-08%20at%2020.49.22.jpeg" alt="Registro dos trabalhos de Administração" loading="lazy" decoding="async"><div class="featured-copy"><span class="category gold"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/></svg>Administração</span><h3>TCC de Administração</h3><p>Trabalhos de conclusão de curso e experiências de gestão e empreendedorismo.</p><a class="site-link" href="adm.html#tcc">Ver projeto <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article>
+        <article class="featured-card"><img src="img/ds/tcc/WhatsApp%20Image%202026-12-10%20at%2016.16.31.jpeg" alt="Registro dos trabalhos de Desenvolvimento de Sistemas" loading="lazy" decoding="async"><div class="featured-copy"><span class="category blue"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>Desenvolvimento de Sistemas</span><h3>TCC de Desenvolvimento de Sistemas</h3><p>Projetos técnicos e soluções digitais desenvolvidos pelos estudantes.</p><a class="site-link" href="ds.html#tcc">Ver projeto <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article>
+        <article class="featured-card"><img src="img/ds/maratona/2.jpeg" alt="Registro da Maratona Tech" loading="lazy" decoding="async"><div class="featured-copy"><span class="category blue"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>Desenvolvimento de Sistemas</span><h3>Maratona Tech</h3><p>Atividades de tecnologia, colaboração e resolução de desafios.</p><a class="site-link" href="ds.html#maratona">Ver projeto <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article>
       </div>
     </section>
-  </main>
-
+  </div></main>
+  <footer class="site-footer">
+  <div class="site-container footer-main">
+    <a class="school-brand" href="index.html"><img src="assets/logo_fp_png.png" alt="Logotipo da escola" loading="lazy" decoding="async"><span><strong>E.E. Fernando Pessoa</strong><small>Educação Profissional</small></span></a>
+    <div class="footer-brand"><strong>Portfólio dos Cursos Técnicos – 2026</strong><small>Projetos • Aprendizagens • Experiências</small></div>
+    <nav aria-label="Navegação do rodapé"><a href="index.html">Início</a><a href="index.html#projetos">Projetos</a><a href="adm.html">Administração</a><a href="ds.html">DS</a><a href="portfolio.html">Visitas</a></nav>
+  </div>
+  <div class="footer-bottom"><div class="site-container"><span>© 2026 E.E. Fernando Pessoa – São Paulo/SP.</span><span>Educação Profissional | Protagonismo Estudantil | Mundo do Trabalho</span></div></div>
+</footer>
   <script src="supabase-config.js"></script>
   <script src="script.js"></script>
 </body>

@@ -1,38 +1,3 @@
-const header = document.querySelector(".header");
-const navLinks = [...document.querySelectorAll(".nav-btn")];
-const sections = navLinks
-  .map((link) => link.getAttribute("href"))
-  .filter((href) => href && href.startsWith("#"))
-  .map((href) => document.querySelector(href))
-  .filter(Boolean);
-
-let lastScrollPosition = 0;
-
-const updateNavigation = () => {           
-  const currentScroll = window.scrollY;
-
-  if (currentScroll > lastScrollPosition && currentScroll > 120) {
-    header.style.top = "-120px";
-  } else {
-    header.style.top = "0";
-  }
-
-  lastScrollPosition = currentScroll;
-
-  if (!sections.length) return;
-
-  const activeSection = sections
-    .filter((section) => section.offsetTop <= currentScroll + 170)
-    .at(-1);
-
-  navLinks.forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === `#${activeSection?.id}`);
-  });
-};
-
-window.addEventListener("scroll", updateNavigation, { passive: true });
-updateNavigation();
-
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -594,40 +559,103 @@ renderAllCarouselMedia().then(() => {
 // Galerias de visitas técnicas e tema para as páginas do portfólio.
 (() => {
   const fotos = {
-    sebrae: ["img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.16.jpeg", "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.161.jpeg", "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.18w.jpeg", "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.199.jpeg"],
-    ciee: ["img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.17.jpeg", "img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.173.jpeg", "img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.178.jpeg"],
-    fiap: ["img/visitas/fiap/WhatsApp Image 2026-12-11 at 14.04.01.jpeg", "img/visitas/fiap/WhatsApp Image 2026-12-11 at 14.04.37.jpeg", "img/visitas/fiap/WhatsApp Image 2026-12-11 at 14.04.38.jpeg", "img/visitas/fiap/WhatsApp Image 2026-12-11 at 14.04.39.jpeg", "img/visitas/fiap/WhatsApp Image 2026-12-10 at 16.55.23.jpeg", "img/visitas/fiap/WhatsApp Image 2026-12-08 at 20.50.52.jpeg"]
-  };
+  "sebrae": [
+    "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.16.jpeg",
+    "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.161.jpeg",
+    "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.18w.jpeg",
+    "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.199.jpeg"
+  ],
+  "ciee": [
+    "img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.17.jpeg",
+    "img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.173.jpeg",
+    "img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.178.jpeg"
+  ],
+  "fiap": [
+    "img/visitas/fiap/WhatsApp Image 2026-12-08 at 20.50.52.jpeg",
+    "img/visitas/fiap/WhatsApp Image 2026-12-08 at 20.50.531.jpeg",
+    "img/visitas/fiap/WhatsApp Image 2026-12-08 at 20.50.552.jpeg",
+    "img/visitas/fiap/WhatsApp Image 2026-12-10 at 16.55.23.jpeg",
+    "img/visitas/fiap/WhatsApp Image 2026-12-10 at 16.55.231.jpeg",
+    "img/visitas/fiap/WhatsApp Image 2026-12-11 at 14.04.01.jpeg",
+    "img/visitas/fiap/WhatsApp Image 2026-12-11 at 14.04.37.jpeg",
+    "img/visitas/fiap/WhatsApp Image 2026-12-11 at 14.04.38.jpeg",
+    "img/visitas/fiap/WhatsApp Image 2026-12-11 at 14.04.39.jpeg",
+    "img/visitas/fiap/a.jpeg",
+    "img/visitas/fiap/addddd.jpeg",
+    "img/visitas/fiap/d.jpeg",
+    "img/visitas/fiap/f.jpeg",
+    "img/visitas/fiap/fs.jpeg",
+    "img/visitas/fiap/g.jpeg",
+    "img/visitas/fiap/ggggggg.jpeg",
+    "img/visitas/fiap/llllll.jpeg",
+    "img/visitas/fiap/s.jpeg",
+    "img/visitas/fiap/z.jpeg"
+  ]
+};
   const modal = document.querySelector("#gallery-modal");
   const box = document.querySelector(".photo-lightbox");
-  const showPhoto = (src, alt) => {
+  let lastPhotoTrigger = null;
+  let lastGalleryTrigger = null;
+  const showPhoto = (src, alt, trigger) => {
     if (!box) return;
+    lastPhotoTrigger = trigger || document.activeElement;
     const image = box.querySelector("img"); image.src = src; image.alt = alt || "Foto ampliada";
-    box.classList.add("is-open"); box.setAttribute("aria-hidden", "false");
+    box.classList.add("is-open"); box.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; box.querySelector("button")?.focus();
   };
   document.querySelectorAll("[data-gallery]").forEach(card => card.addEventListener("click", () => {
     const grid = modal?.querySelector("#gallery-grid"); if (!grid) return;
+    lastGalleryTrigger = card;
     modal.querySelector("#gallery-title").textContent = card.dataset.title || "Visita";
     grid.replaceChildren();
     (fotos[card.dataset.gallery] || []).forEach((src, i) => {
       const image = document.createElement("img"); image.src = src; image.alt = `Registro ${i + 1} da visita ao ${card.dataset.title}`; image.loading = "lazy";
-      image.addEventListener("click", () => showPhoto(src, image.alt)); grid.append(image);
+      image.tabIndex = 0; image.setAttribute("role", "button");
+      image.addEventListener("click", () => showPhoto(src, image.alt, image));
+      image.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); showPhoto(src, image.alt, image); } });
+      grid.append(image);
     });
-    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; modal.querySelector(".gallery-close")?.focus();
   }));
-  const close = () => { modal?.classList.remove("is-open"); modal?.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+  const close = () => { if (!modal?.classList.contains("is-open")) return; modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; lastGalleryTrigger?.focus(); };
+  const closePhoto = () => { if (!box?.classList.contains("is-open")) return; box.classList.remove("is-open"); box.setAttribute("aria-hidden", "true"); box.querySelector("img")?.removeAttribute("src"); document.body.style.overflow = modal?.classList.contains("is-open") ? "hidden" : ""; lastPhotoTrigger?.focus(); };
   modal?.querySelectorAll("[data-close-gallery]").forEach(el => el.addEventListener("click", close));
-  box?.addEventListener("click", event => { if (event.target === box || event.target.closest("button")) { box.classList.remove("is-open"); box.setAttribute("aria-hidden", "true"); } });
-  document.querySelectorAll(".course-photo-grid img").forEach(image => image.addEventListener("click", () => showPhoto(image.src, image.alt)));
-  document.addEventListener("keydown", event => { if (event.key === "Escape") { close(); box?.classList.remove("is-open"); box?.setAttribute("aria-hidden", "true"); } });
-  if (document.body.matches(".visitas-page,.portfolio-course-page")) {
-    const button = document.querySelector(".theme-toggle");
-    const setTheme = theme => {
-      document.body.dataset.theme = theme; localStorage.setItem("fp-portfolio-theme", theme);
-      const light = theme === "light"; button?.setAttribute("aria-label", light ? "Ativar tema escuro" : "Ativar tema claro");
-      if (button?.firstElementChild) button.firstElementChild.textContent = light ? "☾" : "☀";
-    };
-    setTheme(localStorage.getItem("fp-portfolio-theme") || "dark");
-    button?.addEventListener("click", () => setTheme(document.body.dataset.theme === "light" ? "dark" : "light"));
-  }
+  box?.addEventListener("click", event => { if (event.target === box || event.target.closest("button")) closePhoto(); });
+  document.querySelectorAll(".course-photo-grid img").forEach(image => {
+    image.tabIndex = 0; image.setAttribute("role", "button");
+    image.addEventListener("click", () => showPhoto(image.src, image.alt, image));
+    image.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); showPhoto(image.src, image.alt, image); } });
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { if (box?.classList.contains("is-open")) closePhoto(); else close(); }
+    if (event.key === "Tab") {
+      const activeDialog = box?.classList.contains("is-open") ? box : modal?.classList.contains("is-open") ? modal : null;
+      if (!activeDialog) return;
+      const items = [...activeDialog.querySelectorAll("button, [tabindex=\"0\"]")];
+      if (!items.length) return;
+      const first = items[0], last = items.at(-1);
+      if (event.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+    }
+  });
+  const button = document.querySelector(".site-theme-toggle");
+  const setTheme = (theme) => {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.body.dataset.theme = dark ? "dark" : "light";
+    try { localStorage.setItem("fp-portfolio-theme", dark ? "dark" : "light"); } catch {}
+    button?.setAttribute("aria-label", dark ? "Ativar tema claro" : "Ativar tema escuro");
+    button?.setAttribute("title", dark ? "Ativar tema claro" : "Ativar tema escuro");
+    const symbol = button?.querySelector("[data-theme-symbol]");
+    if (symbol) symbol.innerHTML = dark ? '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2 9 9 0 1 0 20.8 13.3Z"/></svg>' : '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>';
+  };
+  setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  button?.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+  document.addEventListener("click", event => {
+    document.querySelectorAll(".course-menu[open]").forEach(menu => {
+      if (!menu.contains(event.target)) menu.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") document.querySelectorAll(".course-menu[open]").forEach(menu => menu.removeAttribute("open"));
+  });
 })();
