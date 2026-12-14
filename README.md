@@ -1,2 +1,18 @@
-# portfolio2026
-Repositório criado para o compartilhamento do portifólio do ano de 2026 dos cursos técnicos de Administração e Desenvolvimento de Sistemas da escola Fernando Pessoa
+# Portfólio dos Cursos Técnicos – 2026
+
+## E.E. Fernando Pessoa
+
+Este repositório tem como objetivo reunir, organizar e compartilhar o portfólio de atividades, projetos e experiências desenvolvidos ao longo do ano letivo de 2026 pelos estudantes dos cursos técnicos da E.E. Fernando Pessoa, em São Paulo.
+
+### Cursos técnicos
+
+- Administração
+- Desenvolvimento de Sistemas
+
+### Objetivo do portfólio
+
+O portfólio busca valorizar o protagonismo estudantil, registrar as aprendizagens e evidenciar as competências técnicas, profissionais e socioemocionais desenvolvidas durante a formação.
+
+Este espaço destina-se à divulgação de projetos, atividades práticas, ações interdisciplinares e experiências educacionais que aproximam os conhecimentos adquiridos em sala de aula das demandas do mundo do trabalho.
+
+A iniciativa também busca reconhecer o empenho dos estudantes e professores, fortalecer a visibilidade da educação profissional e compartilhar com a comunidade escolar os resultados do trabalho desenvolvido ao longo de 2026.
