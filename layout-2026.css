@@ -162,3 +162,25 @@ body.site-2026 {
 }
 @media(max-width:360px){.featured-card{grid-template-columns:1fr}.featured-card>img{max-height:150px}.site-2026 .course-photo-grid,.site-2026 .gallery-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-2026 *, .site-2026 *::before,.site-2026 *::after{transition:none!important;animation:none!important}}
+
+/* Navegação entre fotografias na visualização ampliada */
+.site-2026 .photo-lightbox { padding: 68px 84px 56px; background:rgba(7,17,31,.96); }
+.site-2026 .photo-lightbox .photo-full { display:block; max-width:100%; max-height:calc(100dvh - 124px); width:auto; height:auto; object-fit:contain; touch-action:pan-y pinch-zoom; }
+.site-2026 .photo-lightbox button { position:absolute; display:grid; place-items:center; border:1px solid rgba(242,201,76,.65); color:#F2C94C; background:#0B1F3A; width:48px; height:48px; border-radius:50%; cursor:pointer; z-index:1; padding:0; }
+.site-2026 .photo-lightbox button:hover { background:#F2C94C; color:#0B1F3A; }
+.site-2026 .photo-lightbox button:focus-visible { outline:3px solid #F2C94C; outline-offset:4px; }
+.site-2026 .photo-lightbox button[hidden] { display:none!important; }
+.site-2026 .photo-lightbox .photo-close { top:16px; right:20px; font-size:32px; line-height:1; }
+.site-2026 .photo-lightbox .photo-arrow { top:50%; transform:translateY(-50%); width:54px; height:54px; }
+.site-2026 .photo-lightbox .photo-arrow svg { width:28px; height:28px; }
+.site-2026 .photo-lightbox .photo-prev { left:18px; right:auto; }
+.site-2026 .photo-lightbox .photo-next { right:18px; left:auto; }
+.site-2026 .photo-counter { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); color:#F8FAFC; font-size:.95rem; font-weight:700; font-variant-numeric:tabular-nums; border-radius:20px; padding:6px 15px; background:#0B1F3A; border:1px solid #334155; margin:0; }
+@media(max-width:640px){
+  .site-2026 .photo-lightbox { padding:64px 12px 84px; }
+  .site-2026 .photo-lightbox .photo-full { max-height:calc(100dvh - 148px); }
+  .site-2026 .photo-lightbox .photo-arrow { top:auto; bottom:14px; transform:none; width:46px; height:46px; }
+  .site-2026 .photo-lightbox .photo-prev { left:16px; }
+  .site-2026 .photo-lightbox .photo-next { right:16px; }
+  .site-2026 .photo-lightbox .photo-counter { bottom:21px; }
+}

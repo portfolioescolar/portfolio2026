@@ -596,45 +596,138 @@ renderAllCarouselMedia().then(() => {
   const box = document.querySelector(".photo-lightbox");
   let lastPhotoTrigger = null;
   let lastGalleryTrigger = null;
-  const showPhoto = (src, alt, trigger) => {
-    if (!box) return;
-    lastPhotoTrigger = trigger || document.activeElement;
-    const image = box.querySelector("img"); image.src = src; image.alt = alt || "Foto ampliada";
-    box.classList.add("is-open"); box.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; box.querySelector("button")?.focus();
+  let activePhotos = [];
+  let activeIndex = 0;
+  let touchStart = null;
+  const previous = box?.querySelector("[data-photo-prev]");
+  const next = box?.querySelector("[data-photo-next]");
+  const counter = box?.querySelector("[data-photo-counter]");
+  const photo = box?.querySelector("img");
+  const isPhotoOpen = () => Boolean(box?.classList.contains("is-open"));
+  const isGalleryOpen = () => Boolean(modal?.classList.contains("is-open"));
+
+  const renderPhoto = () => {
+    if (!photo || !activePhotos.length) return;
+    const current = activePhotos[activeIndex];
+    photo.src = current.currentSrc || current.src;
+    photo.alt = current.alt || "Foto ampliada";
+    if (counter) counter.textContent = (activeIndex + 1) + " / " + activePhotos.length;
+    if (previous) previous.hidden = activePhotos.length < 2;
+    if (next) next.hidden = activePhotos.length < 2;
   };
+
+  const movePhoto = (step) => {
+    if (!isPhotoOpen() || activePhotos.length < 2) return;
+    activeIndex = (activeIndex + step + activePhotos.length) % activePhotos.length;
+    renderPhoto();
+  };
+
+  const showPhoto = (trigger) => {
+    if (!box || !trigger) return;
+    const grid = trigger.closest(".course-photo-grid, .gallery-grid");
+    activePhotos = grid ? [...grid.querySelectorAll("img[src]")] : [trigger];
+    activeIndex = activePhotos.indexOf(trigger);
+    if (activeIndex < 0) return;
+    lastPhotoTrigger = trigger;
+    touchStart = null;
+    renderPhoto();
+    box.classList.add("is-open");
+    box.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    box.querySelector("[data-photo-close]")?.focus();
+  };
+
+  const bindPhoto = (image) => {
+    image.tabIndex = 0;
+    image.setAttribute("role", "button");
+    image.setAttribute("aria-haspopup", "dialog");
+    image.addEventListener("click", () => showPhoto(image));
+    image.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        showPhoto(image);
+      }
+    });
+  };
+
   document.querySelectorAll("[data-gallery]").forEach(card => card.addEventListener("click", () => {
-    const grid = modal?.querySelector("#gallery-grid"); if (!grid) return;
+    const grid = modal?.querySelector("#gallery-grid");
+    if (!grid) return;
     lastGalleryTrigger = card;
     modal.querySelector("#gallery-title").textContent = card.dataset.title || "Visita";
     grid.replaceChildren();
     (fotos[card.dataset.gallery] || []).forEach((src, i) => {
-      const image = document.createElement("img"); image.src = src; image.alt = `Registro ${i + 1} da visita ao ${card.dataset.title}`; image.loading = "lazy";
-      image.tabIndex = 0; image.setAttribute("role", "button");
-      image.addEventListener("click", () => showPhoto(src, image.alt, image));
-      image.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); showPhoto(src, image.alt, image); } });
+      const image = document.createElement("img");
+      image.src = src;
+      image.alt = "Registro " + (i + 1) + " da visita ao " + card.dataset.title;
+      image.loading = "lazy";
+      bindPhoto(image);
       grid.append(image);
     });
-    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; modal.querySelector(".gallery-close")?.focus();
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modal.querySelector(".gallery-close")?.focus();
   }));
-  const close = () => { if (!modal?.classList.contains("is-open")) return; modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; lastGalleryTrigger?.focus(); };
-  const closePhoto = () => { if (!box?.classList.contains("is-open")) return; box.classList.remove("is-open"); box.setAttribute("aria-hidden", "true"); box.querySelector("img")?.removeAttribute("src"); document.body.style.overflow = modal?.classList.contains("is-open") ? "hidden" : ""; lastPhotoTrigger?.focus(); };
+
+  const closePhoto = () => {
+    if (!isPhotoOpen()) return;
+    box.classList.remove("is-open");
+    box.setAttribute("aria-hidden", "true");
+    photo?.removeAttribute("src");
+    activePhotos = [];
+    touchStart = null;
+    document.body.style.overflow = isGalleryOpen() ? "hidden" : "";
+    lastPhotoTrigger?.focus();
+  };
+  const close = () => {
+    if (!isGalleryOpen()) return;
+    if (isPhotoOpen()) closePhoto();
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lastGalleryTrigger?.focus();
+  };
+
   modal?.querySelectorAll("[data-close-gallery]").forEach(el => el.addEventListener("click", close));
-  box?.addEventListener("click", event => { if (event.target === box || event.target.closest("button")) closePhoto(); });
-  document.querySelectorAll(".course-photo-grid img").forEach(image => {
-    image.tabIndex = 0; image.setAttribute("role", "button");
-    image.addEventListener("click", () => showPhoto(image.src, image.alt, image));
-    image.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); showPhoto(image.src, image.alt, image); } });
+  previous?.addEventListener("click", () => movePhoto(-1));
+  next?.addEventListener("click", () => movePhoto(1));
+  box?.addEventListener("click", event => {
+    if (event.target === box || event.target.closest("[data-photo-close]")) closePhoto();
   });
+  photo?.addEventListener("touchstart", event => {
+    if (event.touches.length !== 1) { touchStart = null; return; }
+    touchStart = {x: event.touches[0].clientX, y: event.touches[0].clientY};
+  }, {passive:true});
+  photo?.addEventListener("touchend", event => {
+    if (!touchStart || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touchStart.x;
+    const dy = event.changedTouches[0].clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) movePhoto(dx < 0 ? 1 : -1);
+  }, {passive:true});
+  photo?.addEventListener("touchcancel", () => { touchStart = null; }, {passive:true});
+  document.querySelectorAll(".course-photo-grid img").forEach(bindPhoto);
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") { if (box?.classList.contains("is-open")) closePhoto(); else close(); }
+    if (event.key === "Escape") {
+      if (isPhotoOpen()) closePhoto(); else close();
+    }
+    if (isPhotoOpen() && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault();
+      movePhoto(event.key === "ArrowLeft" ? -1 : 1);
+    }
     if (event.key === "Tab") {
-      const activeDialog = box?.classList.contains("is-open") ? box : modal?.classList.contains("is-open") ? modal : null;
+      const activeDialog = isPhotoOpen() ? box : isGalleryOpen() ? modal : null;
       if (!activeDialog) return;
-      const items = [...activeDialog.querySelectorAll("button, [tabindex=\"0\"]")];
+      const items = [...activeDialog.querySelectorAll('button, [tabindex="0"]')]
+        .filter(el => !el.hidden && !el.disabled && el.getClientRects().length);
       if (!items.length) return;
       const first = items[0], last = items.at(-1);
-      if (event.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+      if (event.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
     }
   });
   const button = document.querySelector(".site-theme-toggle");
