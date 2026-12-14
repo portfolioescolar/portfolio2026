@@ -451,3 +451,51 @@ body.site-2026 {
   .site-2026 .project-dialog-card>img{height:130px;min-height:0}
   .site-2026 .project-dialog-placeholder{min-height:100px}
 }
+
+/* Página institucional Sobre: identidade, formação e equipes. */
+.site-2026 .about-school{padding:clamp(28px,4vw,60px) 0;background:linear-gradient(110deg,var(--fp-section),var(--fp-bg))}
+.site-2026 .about-school-intro{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.site-2026 .about-school-copy h1{font-size:clamp(2rem,3.25vw,3.25rem);line-height:1.14;letter-spacing:-.035em;color:var(--fp-text);margin:12px 0 20px}
+.site-2026 .about-school-copy p{font-size:1.02rem;line-height:1.8;color:var(--fp-text);margin:0 0 1em}
+.site-2026 .about-school-details{background:var(--fp-card);border:1px solid var(--fp-border);border-top:4px solid var(--fp-yellow);border-radius:14px;box-shadow:var(--fp-shadow);padding:24px;min-width:0}
+.site-2026 .about-school-details>img{display:block;width:90px;height:90px;object-fit:contain;margin:0 auto 14px}
+.site-2026 .about-school-details h2{font-size:1.2rem;text-align:center;color:var(--fp-text);margin-bottom:12px}
+.site-2026 .about-school-details dl>div{padding:9px 0;border-top:1px solid var(--fp-border)}
+.site-2026 .about-school-details dt{font-size:.78rem;font-weight:700;color:var(--fp-muted)}
+.site-2026 .about-school-details dd{font-size:.95rem;color:var(--fp-text);line-height:1.5;margin:3px 0 0}
+.site-2026 .about-school-details .site-link{margin-top:8px;white-space:normal}
+.site-2026 .about-courses{padding:clamp(28px,4vw,54px) 0}
+.site-2026 .about-courses-intro{color:var(--fp-muted);line-height:1.7;max-width:95ch;margin:0 0 22px}
+.site-2026 .about-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.site-2026 .about-course-card{display:flex;flex-direction:column;min-width:0;background:var(--fp-card);border:1px solid var(--fp-border);border-radius:14px;box-shadow:var(--fp-shadow);padding:clamp(18px,2.4vw,30px)}
+.site-2026 .about-course-heading{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.site-2026 .about-course-heading>div{min-width:0}
+.site-2026 .about-course-heading h3{font-size:clamp(1.2rem,1.8vw,1.6rem);line-height:1.25;color:var(--fp-text);overflow-wrap:anywhere}
+.site-2026 .about-course-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;background:var(--fp-section);border-radius:12px;color:var(--fp-link)}
+.site-2026 .about-course-icon .ui-icon{width:30px;height:30px}
+.site-2026 .about-course-description{line-height:1.75;color:var(--fp-text);font-size:.98rem;margin:0 0 22px}
+.site-2026 .about-team{margin-top:auto}
+.site-2026 .about-team h4{font-size:1.05rem;color:var(--fp-text);margin:0 0 10px}
+.site-2026 .about-team-list{list-style:none;display:grid;gap:8px}
+.site-2026 .about-team-list li{display:flex;flex-direction:column;gap:4px;padding:11px 14px;border:1px solid var(--fp-border);border-radius:8px;background:var(--fp-bg);overflow-wrap:anywhere}
+.site-2026 .about-team-list li.about-paeet{background:var(--fp-section);border-left:4px solid var(--fp-yellow)}
+.site-2026 .about-role{color:var(--fp-muted);font-size:.76rem;font-weight:700}
+.site-2026 .about-team-list strong{color:var(--fp-text);font-size:.98rem}
+.site-2026 .about-course-link{align-self:flex-start;margin-top:20px;white-space:normal}
+.site-2026 .about-team-note{font-size:.85rem;color:var(--fp-muted);line-height:1.6;margin-top:18px}
+.site-2026 .about-sources{margin-top:28px;padding-top:18px;border-top:1px solid var(--fp-border);font-size:.86rem;color:var(--fp-muted);line-height:1.6}
+.site-2026 .about-sources h3{font-size:1rem;color:var(--fp-text);margin-bottom:6px}
+.site-2026 .about-sources ul{padding-left:20px;margin-top:7px}
+.site-2026 .about-sources a{color:var(--fp-link);text-decoration:underline;overflow-wrap:anywhere}
+@media(min-width:941px) and (max-width:1250px){
+ .site-2026 .header-inner{flex-wrap:wrap;gap:10px;padding-block:10px}
+ .site-2026 .header-inner>.site-nav{order:3;flex:0 0 100%;margin:0;justify-content:center;flex-wrap:wrap}
+ .site-2026 .header-inner>.site-theme-toggle{margin-left:auto}
+ html{scroll-padding-top:145px}
+}
+@media(max-width:760px){
+ .site-2026 .about-school-intro,.site-2026 .about-course-grid{grid-template-columns:minmax(0,1fr)}
+ .site-2026 .about-school-details{padding:18px}
+ .site-2026 .about-school-copy p{font-size:.98rem}
+ .site-2026 .about-course-grid{gap:16px}
+}
