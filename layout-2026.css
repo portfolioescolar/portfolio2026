@@ -339,3 +339,76 @@ body.site-2026 {
  .site-2026.course-page .course-section-intro>.course-project-description{text-align:left;hyphens:none;line-height:1.7}
  .site-2026.course-page .maratona-recognition p{line-height:1.7}
 }
+
+/* Otimização mobile-first, menu retrátil e controles de toque. */
+.site-2026 .mobile-menu-toggle{display:none}
+.site-2026 .site-theme-toggle{min-height:44px;min-width:44px;flex-basis:44px}
+.site-2026 .site-btn{min-height:44px}
+.site-2026 .site-link{min-height:44px;padding-block:8px}
+.site-2026 .featured-copy .award-open{min-height:44px}
+.site-2026 .courses-dialog-close,.site-2026 .gallery-close{min-width:44px;min-height:44px;flex-basis:44px}
+.site-2026 .courses-dialog-footer .site-btn{min-height:44px}
+.site-2026 .courses-dialog-body,.site-2026 .gallery-dialog{overscroll-behavior:contain;scrollbar-gutter:stable}
+.site-2026 .award-students li>div{min-width:0;overflow-wrap:anywhere}
+.site-2026 .responsive-photo{display:block;min-width:0}
+.site-2026 .hero-media>.responsive-photo{position:absolute;inset:0}
+.site-2026 .featured-card>.responsive-photo>img,.site-2026 .featured-card>img{display:block;width:100%;height:100%;min-height:172px;object-fit:cover;border-radius:9px}
+.site-2026 .visit-card>.responsive-photo{width:100%}
+.site-2026 .visit-card>.responsive-photo>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.site-2026 .course-photo-grid .responsive-photo,.site-2026 .gallery-grid .responsive-photo{width:100%;min-width:0;aspect-ratio:4/3}
+.site-2026 .course-photo-grid img,.site-2026 .gallery-grid img{background:var(--fp-section)}
+.site-2026 .gallery-header>div{min-width:0;overflow-wrap:anywhere}
+.site-2026 .site-nav a,.site-2026 .course-menu>summary{touch-action:manipulation}
+@media(max-width:940px){
+ html{scroll-padding-top:86px}
+ .site-2026 .header-inner{min-height:64px;gap:8px;padding-block:8px;flex-wrap:wrap}
+ .site-2026 .header-inner>.school-brand{min-width:0;flex-shrink:1;flex:1}
+ .site-2026 .header-inner>.school-brand strong{white-space:normal;overflow-wrap:anywhere}
+ .site-2026 .header-inner>.brand-divider,.site-2026 .header-inner>.portfolio-brand{display:none}
+ .site-2026 .header-inner>.site-theme-toggle{order:1;margin-left:auto}
+ .site-2026 .header-inner>.mobile-menu-toggle:not([hidden]){order:2;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;min-height:44px;padding:8px 10px;border:1px solid var(--fp-yellow);border-radius:8px;background:transparent;color:var(--fp-yellow);font-size:.83rem;font-weight:700;cursor:pointer}
+ .site-2026 .mobile-menu-toggle .ui-icon{width:22px;height:22px}
+ .site-2026 .header-inner>.site-nav{order:3;flex:0 0 100%;margin:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:8px 0 4px;max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+ .site-2026 .header-inner>.site-nav[hidden]{display:none!important}
+ .site-2026 .site-nav>a,.site-2026 .site-nav .course-menu>summary{min-height:44px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;white-space:normal;font-size:.95rem}
+ .site-2026 .site-nav .course-menu{position:static}
+ .site-2026 .site-nav .menu-panel{position:static;min-width:0;max-width:none;max-height:none;box-shadow:none;margin:4px 0 0;padding:5px}
+ .site-2026 .site-nav .menu-panel a{min-height:44px;padding:10px 12px;display:flex;align-items:center}
+ .site-2026 .featured-card>.responsive-photo>img,.site-2026 .featured-card>img{max-height:250px}
+ .site-2026 .hero-media{min-height:240px}
+}
+@media(max-width:640px){
+ .site-2026 .header-inner>.school-brand{gap:7px}
+ .site-2026 .header-inner>.school-brand img{width:38px;height:38px}
+ .site-2026 .header-inner>.school-brand strong{font-size:.92rem}
+ .site-2026 .header-inner>.school-brand small{font-size:.7rem}
+ .site-2026 .hero-media{min-height:0;aspect-ratio:16/9}
+ .site-2026 .hero-copy h1{overflow-wrap:anywhere}
+ .site-2026 .hero-copy p{font-size:1rem;line-height:1.65}
+ .site-2026 .featured-card{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}
+ .site-2026 .featured-card>.responsive-photo>img,.site-2026 .featured-card>img{height:auto;min-height:0;max-height:none;aspect-ratio:16/9}
+ .site-2026 .featured-card p,.site-2026 .visit-desc{font-size:.96rem;line-height:1.6}
+ .site-2026 .featured-card h3{font-size:1.16rem}
+ .site-2026 .featured-copy .award-open{width:100%;justify-content:center}
+ .site-2026 .featured-copy .site-link{margin-top:0}
+ .site-2026 .award-body{font-size:.95rem}
+ .site-2026 .gallery-dialog{max-height:calc(100dvh - 20px)}
+ .site-2026 .course-section-heading{flex-wrap:wrap}
+ .site-2026 .course-section-heading h2{min-width:0;overflow-wrap:anywhere}
+ .site-2026 .footer-main>.school-brand{min-width:0;max-width:100%}
+ .site-2026 .footer-main>.school-brand strong{white-space:normal}
+ .site-2026 .footer-main nav a{min-height:44px;display:inline-flex;align-items:center}
+}
+@media(max-width:360px){.site-2026 .mobile-menu-toggle span{display:none}.site-2026 .header-inner>.mobile-menu-toggle:not([hidden]){min-width:44px}.site-2026 .award-footer{flex-direction:column}}
+@media(max-height:500px) and (orientation:landscape){
+ .site-2026 .courses-dialog{max-height:calc(100dvh - 12px)}
+ .site-2026 .courses-dialog-shell{max-height:calc(100dvh - 14px)}
+ .site-2026 .courses-dialog-header{padding:8px 14px}
+ .site-2026 .courses-dialog-header h2{font-size:1.15rem}
+ .site-2026 .courses-dialog-footer{padding:6px 14px}
+ .site-2026 .award-trophy{width:34px;height:34px;flex-basis:34px}
+ .site-2026 .award-trophy .ui-icon{width:22px;height:22px}
+ .site-2026 .photo-lightbox{padding:12px 70px 45px}
+ .site-2026 .photo-lightbox .photo-full{max-height:calc(100dvh - 57px)}
+}
+@media(hover:hover) and (pointer:fine){.site-2026 .gallery-grid img:hover,.site-2026 .course-photo-grid img:hover{filter:brightness(1.04)}}

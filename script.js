@@ -51,7 +51,7 @@
   const renderPhoto = () => {
     if (!photo || !activePhotos.length) return;
     const current = activePhotos[activeIndex];
-    photo.src = current.currentSrc || current.src;
+    photo.src = current.dataset.fullSrc || current.src;
     photo.alt = current.alt || "Foto ampliada";
     if (counter) counter.textContent = (activeIndex + 1) + " / " + activePhotos.length;
     if (previous) previous.hidden = activePhotos.length < 2;
@@ -103,8 +103,25 @@
       image.src = src;
       image.alt = "Registro " + (i + 1) + " da visita ao " + card.dataset.title;
       image.loading = "lazy";
-      bindPhoto(image);
-      grid.append(image);
+      image.decoding = "async";
+      const variant = window.PORTFOLIO_IMAGE_VARIANTS?.[src];
+      if (variant) {
+        const picture = document.createElement("picture");
+        picture.className = "responsive-photo";
+        const source = document.createElement("source");
+        source.type = "image/webp";
+        source.srcset = variant.srcset;
+        source.sizes = "(max-width: 360px) 90vw, (max-width: 640px) 45vw, 300px";
+        image.width = variant.width;
+        image.height = variant.height;
+        image.dataset.fullSrc = src;
+        picture.append(source,image);
+        bindPhoto(image);
+        grid.append(picture);
+      } else {
+        bindPhoto(image);
+        grid.append(image);
+      }
     });
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
@@ -248,4 +265,31 @@
     document.body.style.overflow = previousOverflow;
     trigger.focus({preventScroll:true});
   });
+})();
+
+/* Navegação compacta, sem dependências, com alternativa sem JavaScript. */
+(() => {
+  const trigger = document.querySelector(".mobile-menu-toggle");
+  const nav = document.getElementById("site-nav");
+  if (!trigger || !nav) return;
+  const small = window.matchMedia("(max-width: 940px)");
+  const isOpen = () => trigger.getAttribute("aria-expanded") === "true";
+  const setOpen = (open, restoreFocus = false) => {
+    if (!small.matches) { nav.hidden = false; trigger.hidden = true; trigger.setAttribute("aria-expanded","false"); return; }
+    trigger.hidden = false;
+    nav.hidden = !open;
+    trigger.setAttribute("aria-expanded",String(open));
+    trigger.setAttribute("aria-label",open ? "Fechar menu" : "Abrir menu");
+    if (!open) nav.querySelectorAll("details[open]").forEach(item => { item.open = false; });
+    if (restoreFocus) trigger.focus({preventScroll:true});
+  };
+  trigger.addEventListener("click",() => setOpen(!isOpen()));
+  nav.addEventListener("click",event => { if (small.matches && event.target.closest("a[href]")) setOpen(false); });
+  document.addEventListener("click",event => { if (small.matches && isOpen() && !nav.contains(event.target) && !trigger.contains(event.target)) setOpen(false); });
+  document.addEventListener("keydown",event => {
+    if (event.key === "Escape" && small.matches && isOpen() && !document.querySelector("dialog[open]")) setOpen(false,true);
+  });
+  const sync = () => setOpen(false);
+  if (small.addEventListener) small.addEventListener("change",sync); else small.addListener(sync);
+  sync();
 })();
