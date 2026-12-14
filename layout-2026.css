@@ -421,3 +421,6 @@ body.site-2026 {
  .site-2026 .hero-media.illustrated-banner{min-height:0;aspect-ratio:auto}
  .site-2026 .hero-media.illustrated-banner img{position:static;width:100%;height:auto}
 }
+
+/* Prioriza a parte superior da foto do Sebrae no banner inicial. */
+.site-2026 .home-hero .hero-media img{object-position:center top}
