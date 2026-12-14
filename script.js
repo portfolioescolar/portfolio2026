@@ -5,12 +5,20 @@
     "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.16.jpeg",
     "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.161.jpeg",
     "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.18w.jpeg",
-    "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.199.jpeg"
+    "img/visitas/sebrae/WhatsApp Image 2026-12-08 at 20.51.199.jpeg",
+    "img/visitas/sebrae/WhatsApp Image 2026-12-14 at 16.02.00.jpeg",
+    "img/visitas/sebrae/qqqqqqqq.jpeg",
+    "img/visitas/sebrae/wwww.jpeg"
   ],
   "ciee": [
     "img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.17.jpeg",
     "img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.173.jpeg",
-    "img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.178.jpeg"
+    "img/visitas/ciee/WhatsApp Image 2026-12-08 at 20.51.178.jpeg",
+    "img/visitas/ciee/WhatsApp Image 2026-12-14 at 15.58.01.jpeg",
+    "img/visitas/ciee/cccccccc.jpeg",
+    "img/visitas/ciee/cczzz.jpeg",
+    "img/visitas/ciee/dddddd.jpeg",
+    "img/visitas/ciee/zxzxa.jpeg"
   ],
   "fiap": [
     "img/visitas/fiap/WhatsApp Image 2026-12-08 at 20.50.52.jpeg",
