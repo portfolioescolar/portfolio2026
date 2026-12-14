@@ -264,3 +264,8 @@ body.site-2026 {
  .courses-dialog-body{padding:12px}.course-info-grid{grid-template-columns:1fr;gap:12px}
  .course-info-card{padding:14px}.courses-dialog-footer{padding:10px 14px}
 }
+
+/* Apresentação dos trabalhos de conclusão nas páginas dos cursos */
+.gallery-section#tcc .section-title{align-items:flex-start}
+.gallery-section#tcc .course-project-description{max-width:1040px;line-height:1.65}
+.gallery-section#tcc .photo-count{padding-top:5px}
