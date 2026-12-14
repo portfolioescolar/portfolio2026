@@ -331,3 +331,13 @@ body.site-2026 {
 .award-footer{gap:10px;flex-wrap:wrap}
 .site-2026 .award-open{background:none;border:0;padding:0;color:var(--fp-link);font:inherit;font-size:.86rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer}
 @media(max-width:700px){.site-2026 .award-dialog{width:calc(100% - 20px)}.award-heading{gap:9px}.award-trophy{width:40px;height:40px;flex-basis:40px;border-radius:9px}.award-trophy .ui-icon{width:25px;height:25px}.award-body{font-size:.88rem}.award-students li{padding:10px;gap:9px}.award-footer .site-btn{padding:9px 12px;flex:1;font-size:.83rem}}
+
+/* Links e textos dos projetos em destaque: leitura e interação. */
+.site-2026 .featured-card .featured-copy{gap:8px}
+.site-2026 .featured-card h3{font-size:clamp(1rem,1.3vw,1.13rem);line-height:1.25}
+.site-2026 .featured-card p{font-size:.87rem;line-height:1.5}
+.site-2026 .featured-card>img{max-height:none;height:100%;min-height:172px}
+.site-2026 .featured-copy .award-open{display:inline-flex;position:relative;z-index:1;align-items:center;justify-content:center;min-height:34px;border:1px solid var(--fp-link);padding:6px 9px;border-radius:6px;text-decoration:none;line-height:1.25}
+.site-2026 .featured-copy .award-open:hover{background:var(--fp-section);text-decoration:underline}
+@media(max-width:940px){.site-2026 .featured-card>img{max-height:250px}}
+@media(max-width:640px){.site-2026 .featured-card>img{min-height:150px}.site-2026 .featured-card p{font-size:.83rem}}
