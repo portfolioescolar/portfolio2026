@@ -301,3 +301,38 @@
   if (small.addEventListener) small.addEventListener("change",sync); else small.addListener(sync);
   sync();
 })();
+
+/* Catálogo de projetos: diálogo nativo com links para as seções. */
+(() => {
+  const dialog = document.getElementById("projects-dialog");
+  const trigger = document.querySelector("[data-open-projects]");
+  if (!dialog || !trigger || typeof dialog.showModal !== "function") return;
+  let previousOverflow = "";
+  let pressedBackdrop = false;
+  trigger.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (dialog.open) return;
+    previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    dialog.querySelector(".courses-dialog-body")?.scrollTo(0, 0);
+  });
+  const close = () => { if (dialog.open) dialog.close(); };
+  dialog.querySelectorAll("[data-close-projects]").forEach(button => button.addEventListener("click", close));
+  dialog.querySelectorAll(".project-dialog-card").forEach(link => link.addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) close();
+  }));
+  dialog.addEventListener("pointerdown", event => { pressedBackdrop = event.target === dialog; });
+  dialog.addEventListener("click", event => {
+    if (pressedBackdrop && event.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) close();
+    }
+    pressedBackdrop = false;
+  });
+  dialog.addEventListener("close", () => {
+    document.body.style.overflow = previousOverflow;
+    trigger.focus({preventScroll:true});
+  });
+})();

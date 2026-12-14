@@ -21,7 +21,7 @@ Total em 14/12/2026: **105 fotografias distintas**, além do logotipo da escola.
 
 - Layout responsivo, menu retrátil em telas menores e temas claro e escuro.
 - Galerias de visitas abertas pelos cards e ampliação de fotografias com navegação, teclado e gestos.
-- Janela de apresentação das disciplinas dos cursos e reconhecimento dos estudantes finalistas da Maratona Tech.
+- Janela de apresentação das disciplinas dos cursos, catálogo de projetos com seis cards e links diretos para as seções, e reconhecimento dos estudantes finalistas da Maratona Tech.
 - Carregamento sob demanda das fotografias das galerias e prioridade para os banners.
 - Exibição integral das fotos de Gamificação, preservando seu enquadramento.
 

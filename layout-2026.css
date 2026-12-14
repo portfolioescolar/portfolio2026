@@ -426,3 +426,28 @@ body.site-2026 {
   object-position:center;
   background:var(--fp-section);
 }
+
+/* Catálogo de projetos no diálogo da página inicial. */
+.site-2026 .project-dialog-group + .project-dialog-group{margin-top:22px}
+.site-2026 .project-dialog-group>h3{font-size:1.05rem;color:var(--fp-text);margin:0 0 12px;padding-left:10px;border-left:4px solid var(--fp-yellow)}
+.site-2026 .project-dialog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.site-2026 .project-dialog-card{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);min-width:0;overflow:hidden;border:1px solid var(--fp-border);border-radius:12px;background:var(--fp-card);color:var(--fp-text);box-shadow:var(--fp-shadow);transition:border-color .15s,background .15s}
+.site-2026 .project-dialog-card:hover{border-color:var(--fp-link);background:var(--fp-section)}
+.site-2026 .project-dialog-card>img{display:block;width:100%;height:100%;min-height:144px;object-fit:cover;object-position:center top}
+.site-2026 .project-dialog-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;background:var(--fp-section);color:var(--fp-muted);text-align:center;font-size:.72rem}
+.site-2026 .project-dialog-placeholder svg{width:36px;height:36px;color:var(--fp-link)}
+.site-2026 .project-dialog-copy{display:flex;flex-direction:column;gap:7px;min-width:0;padding:13px}
+.site-2026 .project-dialog-copy h4{font-size:1rem;line-height:1.25;overflow-wrap:anywhere}
+.site-2026 .project-dialog-copy p{font-size:.86rem;line-height:1.45;color:var(--fp-muted)}
+.site-2026 .project-dialog-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;font-size:.72rem;color:var(--fp-muted)}
+.site-2026 .project-dialog-link{display:inline-flex;align-items:center;gap:4px;color:var(--fp-link);font-size:.82rem;font-weight:750}
+.site-2026 .project-dialog-link .ui-icon{width:15px;height:15px}
+@media(max-width:760px){
+  .site-2026 .project-dialog-grid{grid-template-columns:1fr}
+  .site-2026 .project-dialog-card>img{min-height:124px}
+}
+@media(max-width:360px){
+  .site-2026 .project-dialog-card{grid-template-columns:minmax(0,1fr)}
+  .site-2026 .project-dialog-card>img{height:130px;min-height:0}
+  .site-2026 .project-dialog-placeholder{min-height:100px}
+}
