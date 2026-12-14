@@ -507,3 +507,14 @@ body.site-2026 {
 .site-2026 .about-course-description p+p{margin-top:1em}
 .site-2026 .about-course-description p{overflow-wrap:break-word}
 @media(max-width:760px){.site-2026 .about-management-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* Culminância de Administração: registros fotográficos e vídeos. */
+.site-2026 #culminancia .course-media-heading{color:var(--fp-text);font-size:clamp(1.05rem,1.6vw,1.35rem);margin:24px 0 14px}
+.site-2026 #culminancia .course-section-heading .photo-count{white-space:normal}
+.site-2026 #culminancia .course-photo-grid:has(+.course-media-heading) img{object-fit:contain;object-position:center}
+.site-2026 .course-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.site-2026 .course-video-grid figure{min-width:0;margin:0;overflow:hidden;border:1px solid var(--fp-border);border-radius:12px;background:var(--fp-card);box-shadow:var(--fp-shadow)}
+.site-2026 .course-video-grid video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0B1F3A}
+.site-2026 .course-video-grid figcaption{padding:12px 14px;color:var(--fp-text);font-size:.87rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.site-2026 .course-video-grid figcaption a{color:var(--fp-link);text-decoration:underline}
+@media(max-width:640px){.site-2026 .course-video-grid{grid-template-columns:minmax(0,1fr)}}
