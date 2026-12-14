@@ -269,3 +269,31 @@ body.site-2026 {
 .gallery-section#tcc .section-title{align-items:flex-start}
 .gallery-section#tcc .course-project-description{max-width:1040px;line-height:1.65}
 .gallery-section#tcc .photo-count{padding-top:5px}
+
+/* Texto de apresentação do Projeto Multidisciplinar de Administração */
+.gallery-section#tcc .adm-project-intro{
+  background:var(--fp-card);
+  border:1px solid var(--fp-border);
+  border-left:4px solid var(--fp-yellow);
+  border-radius:12px;
+  padding:clamp(18px,2.5vw,32px);
+  margin:0 0 26px;
+  box-shadow:var(--fp-shadow);
+}
+.gallery-section#tcc .adm-project-intro .course-project-description{
+  max-width:108ch;
+  margin:0 auto;
+  color:var(--fp-text);
+  font-size:clamp(.96rem,1.1vw,1.05rem);
+  line-height:1.8;
+  text-align:justify;
+  hyphens:auto;
+  overflow-wrap:break-word;
+}
+.gallery-section#tcc .adm-project-intro .course-project-description + .course-project-description{
+  margin-top:1em;
+}
+@media(max-width:640px){
+  .gallery-section#tcc .adm-project-intro{padding:16px;margin-bottom:20px}
+  .gallery-section#tcc .adm-project-intro .course-project-description{text-align:left;hyphens:none;line-height:1.7}
+}
