@@ -14,13 +14,13 @@ Portfólio institucional das atividades, dos projetos e das experiências dos es
 | [Administração](https://portfolioescolar.github.io/portfolio2026/adm.html) | Trabalhos de Conclusão de Curso (14); Culminância (registros em breve) | 14 |
 | [Desenvolvimento de Sistemas](https://portfolioescolar.github.io/portfolio2026/ds.html) | Trabalhos de Conclusão de Curso (18); Culminância (12); Maratona Tech (14); Gamificação (14) | 58 |
 | [Visitas técnicas](https://portfolioescolar.github.io/portfolio2026/portfolio.html) | Feira do Empreendedor – Sebrae (7); Expo CIEE (8); FIAP Open Day (18) | 33 |
-| [Sobre](https://portfolioescolar.github.io/portfolio2026/sobre.html) | Apresentação institucional da escola, cursos técnicos, equipes e referências oficiais | — |
+| [Sobre](https://portfolioescolar.github.io/portfolio2026/sobre.html) | Apresentação institucional da escola, equipe gestora, cursos técnicos, equipes docentes e referências oficiais | — |
 
 Total em 14/12/2026: **105 fotografias distintas**, além do logotipo da escola. Banners e cards reutilizam fotografias das galerias.
 
 ## Recursos
 
-- Página institucional com informações oficiais da escola e apresentação das equipes dos cursos técnicos.
+- Página institucional com informações oficiais da escola e apresentação da equipe gestora e das equipes dos cursos técnicos.
 
 - Layout responsivo, menu retrátil em telas menores e temas claro e escuro.
 - Galerias de visitas abertas pelos cards e ampliação de fotografias com navegação, teclado e gestos.

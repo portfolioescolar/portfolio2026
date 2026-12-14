@@ -499,3 +499,11 @@ body.site-2026 {
  .site-2026 .about-school-copy p{font-size:.98rem}
  .site-2026 .about-course-grid{gap:16px}
 }
+
+/* Equipe gestora e descrições detalhadas dos cursos. */
+.site-2026 .about-management{padding:clamp(25px,3vw,42px) 0;background:var(--fp-card);border-block:1px solid var(--fp-border)}
+.site-2026 .about-management-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.site-2026 .about-management-grid li{padding:18px;border-top:3px solid var(--fp-yellow);box-shadow:var(--fp-shadow)}
+.site-2026 .about-course-description p+p{margin-top:1em}
+.site-2026 .about-course-description p{overflow-wrap:break-word}
+@media(max-width:760px){.site-2026 .about-management-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
