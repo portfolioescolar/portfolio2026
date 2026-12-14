@@ -203,3 +203,16 @@ body.site-2026 {
  .site-nav .menu-panel{top:calc(100% + 8px);left:0;right:0;min-width:0!important;max-width:100%;max-height:60vh}
  .site-nav>a,.site-nav .course-menu>summary{padding:7px 6px;font-size:clamp(.72rem,3vw,.85rem)}
 }
+
+/* Links diretos para os cursos; o submenu de visitas é preservado. */
+.site-nav>a[aria-current="page"]{background:var(--fp-yellow);color:var(--fp-navy)}
+@media(min-width:941px) and (max-width:1240px){
+ .site-2026 .header-inner{flex-wrap:wrap;padding:10px 0;gap:10px}
+ .site-2026 .site-nav{order:3;width:100%;margin:0;justify-content:center}
+ .site-2026 .site-theme-toggle{margin-left:auto}
+ html{scroll-padding-top:150px}
+}
+@media(max-width:640px){
+ .site-nav{flex-wrap:wrap;row-gap:4px}
+ .site-nav>a,.site-nav .course-menu>summary{padding:7px 8px}
+}
