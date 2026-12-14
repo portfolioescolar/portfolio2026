@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a2a">
+  <title>Visitas Técnicas | Fernando Pessoa</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="img/logo_fp_png.png" type="image/png">
+</head>
+<body class="visitas-page">
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Página inicial">
+        <div class="logo-icon"><img src="img/logo_fp_png.png" alt="Logo Fernando Pessoa"></div>
+        <div class="logo-text"><h1>E.E.E.I. Fernando Pessoa</h1></div>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="nav-btn" href="index.html">Início</a>
+        <a class="nav-btn" href="adm.html">Administração</a>
+        <a class="nav-btn" href="ds.html">Desenvolvimento de Sistemas</a>
+        <a class="nav-btn active" href="portfolio.html">Visitas técnicas</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Ativar tema claro" title="Alternar tema"><span aria-hidden="true">☀</span></button>
+    </div>
+  </header>
+  <main class="main visits-main">
+    <section class="visits-hero">
+      <div class="container visits-hero-content">
+        <span class="eyebrow">EXPERIÊNCIAS QUE ENSINAM</span>
+        <h1>Visitas técnicas</h1>
+        <p>Conheça os lugares, as pessoas e as ideias que aproximam nossos cursos do mundo profissional.</p>
+        <a class="visits-cta" href="#instituicoes">Explorar instituições <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    </section>
+    <section class="visits-section" id="instituicoes">
+      <div class="container">
+        <div class="visits-heading"><div><span class="eyebrow">NOSSA JORNADA</span><h2>Instituições visitadas</h2></div><p>Selecione um card para abrir os registros fotográficos.</p></div>
+        <div class="institution-grid">
+          <button class="institution-card" type="button" data-gallery="sebrae" data-title="SEBRAE">
+            <span class="institution-number">01 / EMPREENDEDORISMO</span><span class="institution-symbol">S</span><span class="institution-name">SEBRAE</span><span class="institution-copy">Ideias, negócios e caminhos para empreender.</span><span class="institution-action">Ver fotos <span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="institution-card" type="button" data-gallery="ciee" data-title="CIEE">
+            <span class="institution-number">02 / CARREIRA</span><span class="institution-symbol">C</span><span class="institution-name">CIEE</span><span class="institution-copy">Uma conversa sobre estágio, formação e futuro.</span><span class="institution-action">Ver fotos <span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="institution-card institution-card-featured" type="button" data-gallery="fiap" data-title="FIAP">
+            <span class="institution-number">03 / TECNOLOGIA</span><span class="institution-symbol">F</span><span class="institution-name">FIAP</span><span class="institution-copy">Inovação, criatividade e possibilidades na tecnologia.</span><span class="institution-action">Ver fotos <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="gallery-modal" id="gallery-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+    <div class="gallery-backdrop" data-close-gallery></div>
+    <section class="gallery-dialog"><header class="gallery-header"><div><span class="eyebrow">REGISTROS DA VISITA</span><h2 id="gallery-title">Instituição</h2></div><button class="gallery-close" type="button" aria-label="Fechar galeria" data-close-gallery>×</button></header><div class="gallery-grid" id="gallery-grid"></div></section>
+  </div>
+  <script src="supabase-config.js"></script><script src="script.js"></script>
+</body>
+</html>
