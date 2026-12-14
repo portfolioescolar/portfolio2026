@@ -424,3 +424,13 @@ body.site-2026 {
 
 /* Prioriza a parte superior da foto do Sebrae no banner inicial. */
 .site-2026 .home-hero .hero-media img{object-position:center top}
+
+/* Gamificação: exibe a foto inteira, sem cortar os estudantes, mantendo a grade uniforme. */
+.site-2026.course-page #gamificacao .course-photo-grid figure img{
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  object-fit:contain;
+  object-position:center;
+  background:var(--fp-section);
+}
