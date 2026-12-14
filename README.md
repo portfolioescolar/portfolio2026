@@ -11,7 +11,7 @@ Portfólio institucional das atividades, dos projetos e das experiências dos es
 | Página | Conteúdo | Fotografias nas galerias |
 | --- | --- | ---: |
 | [Início](https://portfolioescolar.github.io/portfolio2026/) | Apresentação, destaques, informações sobre os cursos e reconhecimento da Maratona Tech | — |
-| [Administração](https://portfolioescolar.github.io/portfolio2026/adm.html) | Trabalhos de Conclusão de Curso (14); Culminância (registros em breve) | 14 |
+| [Administração](https://portfolioescolar.github.io/portfolio2026/adm.html) | Trabalhos de Conclusão de Curso (14); Culminância — Conexão Empresarial: da Ideia à Logística (registros em breve) | 14 |
 | [Desenvolvimento de Sistemas](https://portfolioescolar.github.io/portfolio2026/ds.html) | Trabalhos de Conclusão de Curso (18); Culminância (12); Maratona Tech (14); Gamificação (14) | 58 |
 | [Visitas técnicas](https://portfolioescolar.github.io/portfolio2026/portfolio.html) | Feira do Empreendedor – Sebrae (7); Expo CIEE (8); FIAP Open Day (18) | 33 |
 | [Sobre](https://portfolioescolar.github.io/portfolio2026/sobre.html) | Apresentação institucional da escola, equipe gestora, cursos técnicos, equipes docentes e referências oficiais | — |
