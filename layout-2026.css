@@ -278,23 +278,7 @@ body.site-2026 {
 @media(max-width:640px){.site-2026 .maratona-recognition{gap:12px;padding:13px}.site-2026 .maratona-recognition>.ui-icon{width:30px;height:30px;flex-basis:30px}}
 
 /* Reconhecimento institucional na página inicial */
-.site-2026 .award-dialog{width:min(730px,calc(100% - 36px))}
-.award-heading{display:flex;align-items:center;gap:15px;min-width:0}
-.award-trophy{width:64px;height:64px;flex:0 0 64px;border:1px solid var(--fp-yellow);border-radius:15px;color:var(--fp-yellow);background:rgba(242,201,76,.09);display:grid;place-items:center}
-.award-trophy .ui-icon{width:38px;height:38px}
-.award-header h2{color:#F8FAFC}
-.award-header p{color:var(--fp-yellow);font-weight:700}
-.award-body{color:var(--fp-text);font-size:.94rem;line-height:1.65}
-.award-body>p{margin:0}
-.award-students{list-style:none;padding:0;margin:18px 0;display:grid;gap:9px}
-.award-students li{display:flex;align-items:center;gap:12px;border:1px solid var(--fp-border);border-left:3px solid var(--fp-yellow);border-radius:9px;background:var(--fp-section);padding:12px}
-.award-medal{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border-radius:50%;background:var(--fp-yellow);color:var(--fp-navy)}
-.award-medal svg{width:23px;height:23px}
-.award-students li strong{display:block;color:var(--fp-text);font-size:1rem;line-height:1.3}
-.award-students li div>span{display:block;color:var(--fp-muted);font-size:.82rem;margin-top:3px}
-.award-footer{gap:10px;flex-wrap:wrap}
 .site-2026 .award-open{background:none;border:0;padding:0;color:var(--fp-link);font:inherit;font-size:.86rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer}
-@media(max-width:700px){.site-2026 .award-dialog{width:calc(100% - 20px)}.award-heading{gap:9px}.award-trophy{width:40px;height:40px;flex-basis:40px;border-radius:9px}.award-trophy .ui-icon{width:25px;height:25px}.award-body{font-size:.88rem}.award-students li{padding:10px;gap:9px}.award-footer .site-btn{padding:9px 12px;flex:1;font-size:.83rem}}
 
 /* Links e textos dos projetos em destaque: leitura e interação. */
 .site-2026 .featured-card .featured-copy{gap:8px}
@@ -349,7 +333,6 @@ body.site-2026 {
 .site-2026 .courses-dialog-close,.site-2026 .gallery-close{min-width:44px;min-height:44px;flex-basis:44px}
 .site-2026 .courses-dialog-footer .site-btn{min-height:44px}
 .site-2026 .courses-dialog-body,.site-2026 .gallery-dialog{overscroll-behavior:contain;scrollbar-gutter:stable}
-.site-2026 .award-students li>div{min-width:0;overflow-wrap:anywhere}
 .site-2026 .responsive-photo{display:block;min-width:0}
 .site-2026 .hero-media>.responsive-photo{position:absolute;inset:0}
 .site-2026 .featured-card>.responsive-photo>img,.site-2026 .featured-card>img{display:block;width:100%;height:100%;min-height:172px;object-fit:cover;border-radius:9px}
@@ -391,7 +374,6 @@ body.site-2026 {
  .site-2026 .featured-card h3{font-size:1.16rem}
  .site-2026 .featured-copy .award-open{width:100%;justify-content:center}
  .site-2026 .featured-copy .site-link{margin-top:0}
- .site-2026 .award-body{font-size:.95rem}
  .site-2026 .gallery-dialog{max-height:calc(100dvh - 20px)}
  .site-2026 .course-section-heading{flex-wrap:wrap}
  .site-2026 .course-section-heading h2{min-width:0;overflow-wrap:anywhere}
@@ -399,15 +381,13 @@ body.site-2026 {
  .site-2026 .footer-main>.school-brand strong{white-space:normal}
  .site-2026 .footer-main nav a{min-height:44px;display:inline-flex;align-items:center}
 }
-@media(max-width:360px){.site-2026 .mobile-menu-toggle span{display:none}.site-2026 .header-inner>.mobile-menu-toggle:not([hidden]){min-width:44px}.site-2026 .award-footer{flex-direction:column}}
+@media(max-width:360px){.site-2026 .mobile-menu-toggle span{display:none}.site-2026 .header-inner>.mobile-menu-toggle:not([hidden]){min-width:44px}.site-2026 }
 @media(max-height:500px) and (orientation:landscape){
  .site-2026 .courses-dialog{max-height:calc(100dvh - 12px)}
  .site-2026 .courses-dialog-shell{max-height:calc(100dvh - 14px)}
  .site-2026 .courses-dialog-header{padding:8px 14px}
  .site-2026 .courses-dialog-header h2{font-size:1.15rem}
  .site-2026 .courses-dialog-footer{padding:6px 14px}
- .site-2026 .award-trophy{width:34px;height:34px;flex-basis:34px}
- .site-2026 .award-trophy .ui-icon{width:22px;height:22px}
  .site-2026 .photo-lightbox{padding:12px 70px 45px}
  .site-2026 .photo-lightbox .photo-full{max-height:calc(100dvh - 57px)}
 }

@@ -19,14 +19,9 @@ with sync_playwright() as p:
         for name in PAGES:
             page.goto(BASE + "/" + name, wait_until="load")
             if name == "index.html":
-                award = page.locator("#award-dialog")
-                check(award.evaluate("(d) => d.open"), f"{width}x{height}: automatic recognition")
-                award.locator("[data-close-award]").first.click()
-                for i in range(2):
-                    page.locator("[data-open-award]").click()
-                    check(award.evaluate("(d) => d.open"), f"{width}x{height}: recognition reopen {i+1}")
-                    page.keyboard.press("Escape")
-                    check(not award.evaluate("(d) => d.open"), "Escape closes recognition")
+                check(page.locator("dialog[open]").count() == 0, "Home opens without automatic popup")
+                check(page.locator("#award-dialog").count() == 0, "Recognition popup removed")
+                check(page.locator("a.award-open").get_attribute("href") == "ds.html#maratona", "Recognition link preserved")
                 page.locator("[data-open-courses]").click()
                 check(page.locator("#courses-dialog").evaluate("(d) => d.open"), "Courses dialog")
                 page.locator("#courses-dialog [data-close-courses]").first.click()

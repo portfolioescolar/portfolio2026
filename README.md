@@ -24,14 +24,14 @@ Total em 14/12/2026: **113 fotografias distintas**, além de dois vídeos da cul
 
 - Layout responsivo, menu retrátil em telas menores e temas claro e escuro, com padrão tipográfico e editorial compartilhado entre as páginas.
 - Galerias de visitas abertas pelos cards e ampliação de fotografias com navegação, teclado e gestos.
-- Janela de apresentação das disciplinas dos cursos, catálogo de projetos com seis cards e links diretos para as seções, e reconhecimento dos estudantes finalistas da Maratona Tech.
+- Janela de apresentação das disciplinas dos cursos, catálogo de projetos com seis cards e links diretos para as seções, e acesso direto ao reconhecimento dos estudantes finalistas da Maratona Tech na página de Desenvolvimento de Sistemas.
 - Carregamento sob demanda das fotografias das galerias e prioridade para os banners.
 - Vídeos da culminância de Administração com reprodução no navegador e carregamento sob demanda.
 - Exibição integral das fotos de Gamificação, preservando seu enquadramento.
 
 ## Tecnologias
 
-HTML5, CSS3 e JavaScript, sem frameworks, banco de dados, autenticação ou dependências de produção. Publicação estática pelo GitHub Pages. A preferência de tema é guardada no navegador; o aviso de reconhecimento utiliza armazenamento de sessão.
+HTML5, CSS3 e JavaScript, sem frameworks, banco de dados, autenticação ou dependências de produção. Publicação estática pelo GitHub Pages. A preferência de tema é guardada no navegador.
 
 ## Organização do repositório
 
